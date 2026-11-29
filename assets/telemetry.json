@@ -1,21 +1,20 @@
 {
-  "updatedAt": "2026-11-28T07:19:48Z",
+  "updatedAt": "2026-11-29T06:52:09Z",
   "username": "broamstuck-cybr",
   "display": "BroAmStuck",
   "metrics": {
-    "bytes": 83868080,
-    "bytesCompact": "83.9M",
-    "commits": 1021,
-    "stars": 21,
-    "contributions": 1059,
+    "bytes": 84071698,
+    "bytesCompact": "84.1M",
+    "commits": 1030,
+    "stars": 22,
+    "contributions": 1068,
     "repos": 13
   },
   "streaks": {
     "longest": 20,
-    "current": 13,
+    "current": 14,
     "peak": 92,
     "weeks52": [
-      0,
       0,
       0,
       0,
@@ -66,17 +65,11 @@
       8,
       28,
       69,
-      100
+      106,
+      3
     ]
   },
   "days": {
-    "2025-11-23": 0,
-    "2025-11-24": 0,
-    "2025-11-25": 0,
-    "2025-11-26": 0,
-    "2025-11-27": 0,
-    "2025-11-28": 0,
-    "2025-11-29": 0,
     "2025-11-30": 0,
     "2025-12-01": 0,
     "2025-12-02": 0,
@@ -440,7 +433,8 @@
     "2026-11-25": 6,
     "2026-11-26": 18,
     "2026-11-27": 12,
-    "2026-11-28": 21
+    "2026-11-28": 27,
+    "2026-11-29": 3
   },
   "langs5d": [
     {
@@ -448,37 +442,37 @@
       "bytes": 61496409,
       "bytesCompact": "61.5M",
       "percent": 73,
-      "percentExact": 73.33,
+      "percentExact": 73.15,
       "repos": 4,
       "d2Volume": 0.863,
       "d3Breadth": 0.667,
-      "d4Gravity": 0.65,
+      "d4Gravity": 0.638,
       "d5Velocity": 1.0,
       "color": "#fb923c",
       "highlight": "#ffedd5"
     },
     {
       "name": "TypeScript",
-      "bytes": 10151155,
-      "bytesCompact": "10.2M",
+      "bytes": 10354771,
+      "bytesCompact": "10.4M",
       "percent": 12,
-      "percentExact": 12.1,
+      "percentExact": 12.32,
       "repos": 3,
-      "d2Volume": 0.738,
+      "d2Volume": 0.739,
       "d3Breadth": 0.5,
-      "d4Gravity": 0.596,
-      "d5Velocity": 0.73,
+      "d4Gravity": 0.587,
+      "d5Velocity": 0.731,
       "color": "#38bdf8",
       "highlight": "#e0f2fe"
     },
     {
       "name": "JavaScript",
-      "bytes": 6217941,
+      "bytes": 6211874,
       "bytesCompact": "6.2M",
       "percent": 8,
-      "percentExact": 7.41,
+      "percentExact": 7.39,
       "repos": 6,
-      "d2Volume": 0.912,
+      "d2Volume": 0.911,
       "d3Breadth": 1.0,
       "d4Gravity": 1.0,
       "d5Velocity": 0.922,
@@ -487,14 +481,14 @@
     },
     {
       "name": "CSS",
-      "bytes": 2727466,
+      "bytes": 2733535,
       "bytesCompact": "2.7M",
       "percent": 3,
       "percentExact": 3.25,
       "repos": 4,
       "d2Volume": 0.757,
       "d3Breadth": 0.667,
-      "d4Gravity": 0.65,
+      "d4Gravity": 0.638,
       "d5Velocity": 0.769,
       "color": "#2dd4bf",
       "highlight": "#ccfbf1"
@@ -508,7 +502,7 @@
       "repos": 5,
       "d2Volume": 0.784,
       "d3Breadth": 0.833,
-      "d4Gravity": 0.677,
+      "d4Gravity": 0.664,
       "d5Velocity": 0.831,
       "color": "#4ade80",
       "highlight": "#dcfce7"
@@ -522,7 +516,7 @@
       "repos": 3,
       "d2Volume": 0.515,
       "d3Breadth": 0.5,
-      "d4Gravity": 0.488,
+      "d4Gravity": 0.483,
       "d5Velocity": 0.688,
       "color": "#a5b4fc",
       "highlight": "#e0e7ff"
@@ -530,60 +524,60 @@
   ],
   "events": [
     {
-      "sha": "6b8f418",
+      "sha": "8f07fd6",
       "repo": "f_forumv3",
-      "message": "feat(home): add interactive 3D mini chibi cat-bot perched on Home prompt composer",
-      "time": "06:44",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/6b8f4187e8ccc87a0d27213d9c278802fa86ed78"
+      "message": "feat: add Tailwind and framer-motion sandbox support with exact spec fidelity",
+      "time": "22:19",
+      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/8f07fd68fbbfdad661b104adfb288f9d7e6ffbe9"
     },
     {
-      "sha": "b698942",
+      "sha": "e698e99",
       "repo": "f_forumv3",
-      "message": "feat(workspace): real bespoke AI multi-file streaming, prompt prefill, split persistence, sandbox storage shim & console auto-fix",
-      "time": "05:58",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/b69894241e5fe5ec3c9636a2041dc2d07c219ea1"
+      "message": "fix: align hero live stats cards without awkward line breaks",
+      "time": "22:10",
+      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/e698e992d7ab1b55e0eeaff92105b96e0a281c59"
     },
     {
-      "sha": "aaf223b",
+      "sha": "7322bbc",
       "repo": "f_forumv3",
-      "message": "feat(theme): refine Light Mode 60-30-10 warm ivory palette, fix bookshelf colors and Iris stage seam",
-      "time": "04:49",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/aaf223b99a4549f129fd17c898d1e3abdd63b634"
+      "message": "feat: connect Antigravity CLI bridge, live resource stats, and community likes",
+      "time": "22:05",
+      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/7322bbc6a42155d0b8436b1f706b9a72eced864b"
     },
     {
-      "sha": "0b7156c",
-      "repo": "Roblox-Rival-Remake",
-      "message": "chore: add headless Roblox Open Cloud place publisher script",
-      "time": "04:41",
-      "url": "https://github.com/broamstuck-cybr/Roblox-Rival-Remake/commit/0b7156c4f64ab7f66222146eac21601f6f02a11f"
+      "sha": "04bafb8",
+      "repo": "Edunext_fe",
+      "message": "Delete EDUNEXT_BAS_ADMIN.user.js",
+      "time": "14:46",
+      "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/04bafb87b47e09a9d0eb38c3e7878596b452d4bb"
     },
     {
-      "sha": "45f45ae",
-      "repo": "Roblox-RISEVAlS",
-      "message": "fix: resolve Studio F5 boot crash, modal cursor lock, RIVALS gunplay parity, and verified audio SFX",
-      "time": "04:25",
-      "url": "https://github.com/broamstuck-cybr/Roblox-RISEVAlS/commit/45f45aec4422b6583ac990ac93a81921d93dcb4e"
-    },
-    {
-      "sha": "324ae02",
-      "repo": "Roblox-Rival-Remake",
-      "message": "fix: harden Studio F5 runtime, 1:1 RIVALS shooting/ADS/movement, solo 1v1 bot duels, and audio",
-      "time": "04:25",
-      "url": "https://github.com/broamstuck-cybr/Roblox-Rival-Remake/commit/324ae02bc81c134ebd4d0f384915712c75a23577"
-    },
-    {
-      "sha": "281b047",
+      "sha": "48d150e",
       "repo": "f_forumv3",
-      "message": "feat(workspace): add randomized visual landing page gallery to chat workspace",
-      "time": "04:06",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/281b047dcab3be5eefde7ee397b932422c4497a5"
+      "message": "feat(workspace,robots,admin): chat history, pure masterpiece prompts, 20 3D robot moods/props & 5-provider admin AI selector",
+      "time": "12:23",
+      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/48d150ec863504ee09b48f1bc7103028d36d0a40"
     },
     {
-      "sha": "139d96e",
+      "sha": "6316fd6",
       "repo": "f_forumv3",
-      "message": "feat(workspace): redesign 15 m\u1eabu demo drawer with concise copy and 15 real WebP demo previews",
-      "time": "03:45",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/139d96e3b50d312bd2af0aa11065f4282483bce1"
+      "message": "fix(ai): recognize AQ. Gemini pool keys in OpenRouter failover",
+      "time": "08:58",
+      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/6316fd6e9a63a48cf135fe7b808fd41512a3d8ab"
+    },
+    {
+      "sha": "12d11e9",
+      "repo": "f_forumv3",
+      "message": "fix(ai): add cross-provider Gemini safety-net failover when OpenRouter quota is exhausted",
+      "time": "08:51",
+      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/12d11e9965ba3827e9e4c3641d28bc656e0e299f"
+    },
+    {
+      "sha": "d14d9c6",
+      "repo": "f_forumv3",
+      "message": "fix(ai): guard OpenRouter mandatory reasoning endpoints and retry HTTP 400 cleanly",
+      "time": "08:43",
+      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/d14d9c6f7fa543ecf9f118d958e15d5534a179a0"
     }
   ],
   "forums": [
