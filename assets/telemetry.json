@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-11-29T06:52:09Z",
+  "updatedAt": "2026-11-30T07:37:29Z",
   "username": "broamstuck-cybr",
   "display": "BroAmStuck",
   "metrics": {
     "bytes": 84071698,
     "bytesCompact": "84.1M",
-    "commits": 1030,
-    "stars": 22,
-    "contributions": 1068,
+    "commits": 1032,
+    "stars": 25,
+    "contributions": 1070,
     "repos": 13
   },
   "streaks": {
     "longest": 20,
-    "current": 14,
+    "current": 15,
     "peak": 92,
     "weeks52": [
       0,
@@ -66,7 +66,7 @@
       28,
       69,
       106,
-      3
+      5
     ]
   },
   "days": {
@@ -434,7 +434,8 @@
     "2026-11-26": 18,
     "2026-11-27": 12,
     "2026-11-28": 27,
-    "2026-11-29": 3
+    "2026-11-29": 3,
+    "2026-11-30": 2
   },
   "langs5d": [
     {
@@ -446,7 +447,7 @@
       "repos": 4,
       "d2Volume": 0.863,
       "d3Breadth": 0.667,
-      "d4Gravity": 0.638,
+      "d4Gravity": 0.642,
       "d5Velocity": 1.0,
       "color": "#fb923c",
       "highlight": "#ffedd5"
@@ -460,7 +461,7 @@
       "repos": 3,
       "d2Volume": 0.739,
       "d3Breadth": 0.5,
-      "d4Gravity": 0.587,
+      "d4Gravity": 0.595,
       "d5Velocity": 0.731,
       "color": "#38bdf8",
       "highlight": "#e0f2fe"
@@ -488,7 +489,7 @@
       "repos": 4,
       "d2Volume": 0.757,
       "d3Breadth": 0.667,
-      "d4Gravity": 0.638,
+      "d4Gravity": 0.642,
       "d5Velocity": 0.769,
       "color": "#2dd4bf",
       "highlight": "#ccfbf1"
@@ -502,7 +503,7 @@
       "repos": 5,
       "d2Volume": 0.784,
       "d3Breadth": 0.833,
-      "d4Gravity": 0.664,
+      "d4Gravity": 0.666,
       "d5Velocity": 0.831,
       "color": "#4ade80",
       "highlight": "#dcfce7"
@@ -516,13 +517,27 @@
       "repos": 3,
       "d2Volume": 0.515,
       "d3Breadth": 0.5,
-      "d4Gravity": 0.483,
+      "d4Gravity": 0.475,
       "d5Velocity": 0.688,
       "color": "#a5b4fc",
       "highlight": "#e0e7ff"
     }
   ],
   "events": [
+    {
+      "sha": "57295bb",
+      "repo": "Edunext_fe",
+      "message": "fix: v1.6.4 \u2014 b\u1ea3n m\u00e3 ho\u00e1 c\u00f4ng khai n\u1ea1p \u0111\u01b0\u1ee3c tr\u1edf l\u1ea1i",
+      "time": "06:34",
+      "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/57295bbba759e8797f5357b366ef30f8513fa205"
+    },
+    {
+      "sha": "a9906d8",
+      "repo": "Roblox-Rival-Remake",
+      "message": "docs: add live Roblox Studio gameplay screenshots to README",
+      "time": "06:18",
+      "url": "https://github.com/broamstuck-cybr/Roblox-Rival-Remake/commit/a9906d82e588c85f15aea3b82380acf659cba097"
+    },
     {
       "sha": "8f07fd6",
       "repo": "f_forumv3",
@@ -545,13 +560,6 @@
       "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/7322bbc6a42155d0b8436b1f706b9a72eced864b"
     },
     {
-      "sha": "04bafb8",
-      "repo": "Edunext_fe",
-      "message": "Delete EDUNEXT_BAS_ADMIN.user.js",
-      "time": "14:46",
-      "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/04bafb87b47e09a9d0eb38c3e7878596b452d4bb"
-    },
-    {
       "sha": "48d150e",
       "repo": "f_forumv3",
       "message": "feat(workspace,robots,admin): chat history, pure masterpiece prompts, 20 3D robot moods/props & 5-provider admin AI selector",
@@ -571,13 +579,6 @@
       "message": "fix(ai): add cross-provider Gemini safety-net failover when OpenRouter quota is exhausted",
       "time": "08:51",
       "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/12d11e9965ba3827e9e4c3641d28bc656e0e299f"
-    },
-    {
-      "sha": "d14d9c6",
-      "repo": "f_forumv3",
-      "message": "fix(ai): guard OpenRouter mandatory reasoning endpoints and retry HTTP 400 cleanly",
-      "time": "08:43",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/d14d9c6f7fa543ecf9f118d958e15d5534a179a0"
     }
   ],
   "forums": [
@@ -591,7 +592,7 @@
       "liveUrl": "https://fforum3.vercel.app",
       "domain": "fforum3.vercel.app",
       "lang": "TypeScript",
-      "stars": 1,
+      "stars": 2,
       "accent": "#34d399"
     },
     {
