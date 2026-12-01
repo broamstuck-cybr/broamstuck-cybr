@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-11-30T07:37:29Z",
+  "updatedAt": "2026-12-01T15:30:50Z",
   "username": "broamstuck-cybr",
   "display": "BroAmStuck",
   "metrics": {
     "bytes": 84071698,
     "bytesCompact": "84.1M",
-    "commits": 1032,
-    "stars": 25,
-    "contributions": 1070,
+    "commits": 1050,
+    "stars": 38,
+    "contributions": 1088,
     "repos": 13
   },
   "streaks": {
     "longest": 20,
-    "current": 15,
+    "current": 16,
     "peak": 92,
     "weeks52": [
       0,
@@ -66,7 +66,7 @@
       28,
       69,
       106,
-      5
+      23
     ]
   },
   "days": {
@@ -434,8 +434,9 @@
     "2026-11-26": 18,
     "2026-11-27": 12,
     "2026-11-28": 27,
-    "2026-11-29": 3,
-    "2026-11-30": 2
+    "2026-11-29": 6,
+    "2026-11-30": 14,
+    "2026-12-01": 3
   },
   "langs5d": [
     {
@@ -447,7 +448,7 @@
       "repos": 4,
       "d2Volume": 0.863,
       "d3Breadth": 0.667,
-      "d4Gravity": 0.642,
+      "d4Gravity": 0.671,
       "d5Velocity": 1.0,
       "color": "#fb923c",
       "highlight": "#ffedd5"
@@ -461,7 +462,7 @@
       "repos": 3,
       "d2Volume": 0.739,
       "d3Breadth": 0.5,
-      "d4Gravity": 0.595,
+      "d4Gravity": 0.613,
       "d5Velocity": 0.731,
       "color": "#38bdf8",
       "highlight": "#e0f2fe"
@@ -489,7 +490,7 @@
       "repos": 4,
       "d2Volume": 0.757,
       "d3Breadth": 0.667,
-      "d4Gravity": 0.642,
+      "d4Gravity": 0.671,
       "d5Velocity": 0.769,
       "color": "#2dd4bf",
       "highlight": "#ccfbf1"
@@ -503,7 +504,7 @@
       "repos": 5,
       "d2Volume": 0.784,
       "d3Breadth": 0.833,
-      "d4Gravity": 0.666,
+      "d4Gravity": 0.709,
       "d5Velocity": 0.831,
       "color": "#4ade80",
       "highlight": "#dcfce7"
@@ -517,7 +518,7 @@
       "repos": 3,
       "d2Volume": 0.515,
       "d3Breadth": 0.5,
-      "d4Gravity": 0.475,
+      "d4Gravity": 0.516,
       "d5Velocity": 0.688,
       "color": "#a5b4fc",
       "highlight": "#e0e7ff"
@@ -525,60 +526,60 @@
   ],
   "events": [
     {
-      "sha": "57295bb",
+      "sha": "49d7508",
       "repo": "Edunext_fe",
-      "message": "fix: v1.6.4 \u2014 b\u1ea3n m\u00e3 ho\u00e1 c\u00f4ng khai n\u1ea1p \u0111\u01b0\u1ee3c tr\u1edf l\u1ea1i",
-      "time": "06:34",
-      "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/57295bbba759e8797f5357b366ef30f8513fa205"
+      "message": "release: v1.7.4 \u2014 kho \u0111\u1ec1 ch\u1ec9 nh\u1eadn \u0111\u00e1p \u00e1n \u0111\u00fang, \u0111\u1ea9y th\u1eb3ng GitHub b\u1eb1ng token",
+      "time": "07:37",
+      "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/49d7508c8c1a0043396e65c6c003ea108c7958b4"
     },
     {
-      "sha": "a9906d8",
-      "repo": "Roblox-Rival-Remake",
-      "message": "docs: add live Roblox Studio gameplay screenshots to README",
-      "time": "06:18",
-      "url": "https://github.com/broamstuck-cybr/Roblox-Rival-Remake/commit/a9906d82e588c85f15aea3b82380acf659cba097"
+      "sha": "55da15c",
+      "repo": "Edunext_fe",
+      "message": "release: v1.7.3 \u2014 kho \u0111\u1ec1 b\u1eadt m\u1eb7c \u0111\u1ecbnh, tr\u1ea3 l\u1eddi ngay t\u1eeb c\u00e2u \u0111\u00e3 c\u00f3",
+      "time": "07:24",
+      "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/55da15cf6165511289b689853416f513a3d18bf6"
     },
     {
-      "sha": "8f07fd6",
-      "repo": "f_forumv3",
-      "message": "feat: add Tailwind and framer-motion sandbox support with exact spec fidelity",
-      "time": "22:19",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/8f07fd68fbbfdad661b104adfb288f9d7e6ffbe9"
+      "sha": "abc8ff5",
+      "repo": "Edunext_fe",
+      "message": "release: v1.7.2 \u2014 kh\u00f4ng b\u1ecf s\u00f3t b\u00e0i ch\u01b0a l\u00e0m, ch\u1ed1ng kho\u00e1 429 oan",
+      "time": "07:12",
+      "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/abc8ff5bcd21c9d291c86e1b0bd9489b7bfd36af"
     },
     {
-      "sha": "e698e99",
-      "repo": "f_forumv3",
-      "message": "fix: align hero live stats cards without awkward line breaks",
-      "time": "22:10",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/e698e992d7ab1b55e0eeaff92105b96e0a281c59"
+      "sha": "81e5c8a",
+      "repo": "locketgoldweb",
+      "message": "feat: verify MB Bank payments directly via SePay API with amount check and 2s cache",
+      "time": "11:50",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/81e5c8a4ddf77c0e8dc332a3700508103acfc883"
     },
     {
-      "sha": "7322bbc",
-      "repo": "f_forumv3",
-      "message": "feat: connect Antigravity CLI bridge, live resource stats, and community likes",
-      "time": "22:05",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/7322bbc6a42155d0b8436b1f706b9a72eced864b"
+      "sha": "48bbd70",
+      "repo": "locketgoldweb",
+      "message": "feat: add one-click Design by GitHub and Discord icons at top of README and navbar",
+      "time": "11:27",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/48bbd70890e66719878984c338b52def670db6d8"
     },
     {
-      "sha": "48d150e",
-      "repo": "f_forumv3",
-      "message": "feat(workspace,robots,admin): chat history, pure masterpiece prompts, 20 3D robot moods/props & 5-provider admin AI selector",
-      "time": "12:23",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/48d150ec863504ee09b48f1bc7103028d36d0a40"
+      "sha": "f9a3277",
+      "repo": "locketgoldweb",
+      "message": "docs: point README clone URL to nmanhquan78-ops/locketgoldweb",
+      "time": "11:18",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/f9a32773185c3dd7680d43294009fed25229be0c"
     },
     {
-      "sha": "6316fd6",
-      "repo": "f_forumv3",
-      "message": "fix(ai): recognize AQ. Gemini pool keys in OpenRouter failover",
-      "time": "08:58",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/6316fd6e9a63a48cf135fe7b808fd41512a3d8ab"
+      "sha": "13e5c80",
+      "repo": "locketgoldweb",
+      "message": "fix: switch orderCode to pure numeric LG######, persist SePay polling across modal/mobile switch, and add pending banner + manual refresh",
+      "time": "11:09",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/13e5c80204f253fef4ce1a41b228fc9e4a8a44ff"
     },
     {
-      "sha": "12d11e9",
-      "repo": "f_forumv3",
-      "message": "fix(ai): add cross-provider Gemini safety-net failover when OpenRouter quota is exhausted",
-      "time": "08:51",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/12d11e9965ba3827e9e4c3641d28bc656e0e299f"
+      "sha": "90f88fa",
+      "repo": "locketgoldweb",
+      "message": "feat: add GitHub icon to Pixel Shiba menu and remove manual sleep button for autonomous napping",
+      "time": "07:39",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/90f88fa66fe4e0af0f5e09ac0e08966799c649c8"
     }
   ],
   "forums": [
@@ -592,7 +593,7 @@
       "liveUrl": "https://fforum3.vercel.app",
       "domain": "fforum3.vercel.app",
       "lang": "TypeScript",
-      "stars": 2,
+      "stars": 3,
       "accent": "#34d399"
     },
     {
@@ -605,7 +606,7 @@
       "liveUrl": "https://github.com/broamstuck-cybr/F-Forum_v2",
       "domain": "",
       "lang": "TypeScript",
-      "stars": 1,
+      "stars": 2,
       "accent": "#7dd3fc"
     },
     {
@@ -618,7 +619,7 @@
       "liveUrl": "https://f-forum.vercel.app",
       "domain": "f-forum.vercel.app",
       "lang": "HTML",
-      "stars": 2,
+      "stars": 3,
       "accent": "#fbbf24"
     }
   ]
