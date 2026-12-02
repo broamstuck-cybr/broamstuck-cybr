@@ -575,35 +575,35 @@
 <line x1="956" y1="44" x2="956" y2="332" stroke="#1e3252" stroke-width="0.85"/>
 <text x="978" y="86" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="700" fill="#fde68a" text-anchor="start" letter-spacing="-0.5">84.1M</text>
 <text x="978" y="106" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11.2" font-weight="500" fill="#d0dff2" text-anchor="start">Source</text>
-<text x="978" y="158" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="700" fill="#f8fafc" text-anchor="start" letter-spacing="-0.5">1,050</text>
+<text x="978" y="158" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="700" fill="#f8fafc" text-anchor="start" letter-spacing="-0.5">1,052</text>
 <text x="978" y="178" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11.2" font-weight="500" fill="#d0dff2" text-anchor="start">Commits</text>
 <text x="978" y="230" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="700" fill="#fbbf24" text-anchor="start" letter-spacing="-0.5">38</text>
 <path d="M1023,214.2 L1024.7,218.7 L1029.5,218.9 L1025.8,221.9 L1027,226.5 L1023,223.9 L1019,226.5 L1020.2,221.9 L1016.5,218.9 L1021.3,218.7 Z" fill="#fbbf24"/>
 <text x="978" y="250" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11.2" font-weight="500" fill="#d0dff2" text-anchor="start">Stars</text>
-<text x="978" y="302" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="700" fill="#6ee7b7" text-anchor="start" letter-spacing="-0.5">1,088</text>
+<text x="978" y="302" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="700" fill="#6ee7b7" text-anchor="start" letter-spacing="-0.5">1,090</text>
 <text x="978" y="322" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="11.2" font-weight="500" fill="#d0dff2" text-anchor="start">Total</text>
 <rect x="510" y="350" width="662" height="184" rx="12" fill="#040915" stroke="#365585" stroke-width="1.05"/>
 <text x="530" y="373" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#98b0d1" text-anchor="start" xml:space="preserve"><tspan fill="#6ee7b7">$</tspan><tspan fill="#98b0d1">&#160;gh&#160;activity</tspan></text>
 <line x1="524" y1="385" x2="1158" y2="385" stroke="#1e3252" stroke-width="1"/>
-<text x="530" y="408" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="500" fill="#98b0d1" text-anchor="start">07:37</text>
-<text x="580" y="408" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#fde68a" text-anchor="start">49d7508</text>
-<text x="648" y="408" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#7dd3fc" text-anchor="start">Edunext_fe</text>
-<text x="788" y="408" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="500" fill="#f8fafc" text-anchor="start">release: v1.7.4 — kho đề chỉ nhận đáp án…</text>
-<text x="530" y="433.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="500" fill="#98b0d1" text-anchor="start">07:24</text>
-<text x="580" y="433.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#fde68a" text-anchor="start">55da15c</text>
-<text x="648" y="433.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#7dd3fc" text-anchor="start">Edunext_fe</text>
-<text x="788" y="433.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="400" fill="#d0dff2" text-anchor="start">release: v1.7.3 — kho đề bật mặc định…</text>
-<text x="530" y="459" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="500" fill="#98b0d1" text-anchor="start">07:12</text>
-<text x="580" y="459" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#fde68a" text-anchor="start">abc8ff5</text>
+<text x="530" y="408" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="500" fill="#98b0d1" text-anchor="start">14:11</text>
+<text x="580" y="408" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#fde68a" text-anchor="start">c693525</text>
+<text x="648" y="408" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#7dd3fc" text-anchor="start">locketgoldweb</text>
+<text x="788" y="408" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="500" fill="#f8fafc" text-anchor="start">fix: remove SePay status bar from VietQR…</text>
+<text x="530" y="433.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="500" fill="#98b0d1" text-anchor="start">14:00</text>
+<text x="580" y="433.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#fde68a" text-anchor="start">553bd30</text>
+<text x="648" y="433.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#7dd3fc" text-anchor="start">locketgoldweb</text>
+<text x="788" y="433.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="400" fill="#d0dff2" text-anchor="start">fix: remove manual payment button and…</text>
+<text x="530" y="459" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="500" fill="#98b0d1" text-anchor="start">07:37</text>
+<text x="580" y="459" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#fde68a" text-anchor="start">49d7508</text>
 <text x="648" y="459" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#7dd3fc" text-anchor="start">Edunext_fe</text>
-<text x="788" y="459" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="400" fill="#d0dff2" text-anchor="start">release: v1.7.2 — không bỏ sót bài chưa…</text>
-<text x="530" y="484.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="500" fill="#98b0d1" text-anchor="start">11:50</text>
-<text x="580" y="484.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#fde68a" text-anchor="start">81e5c8a</text>
-<text x="648" y="484.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#7dd3fc" text-anchor="start">locketgoldweb</text>
-<text x="788" y="484.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="400" fill="#d0dff2" text-anchor="start">feat: verify MB Bank payments directly…</text>
-<text x="530" y="510" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="500" fill="#98b0d1" text-anchor="start">11:27</text>
-<text x="580" y="510" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#fde68a" text-anchor="start">48bbd70</text>
-<text x="648" y="510" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#7dd3fc" text-anchor="start">locketgoldweb</text>
-<text x="788" y="510" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="400" fill="#d0dff2" text-anchor="start">feat: add one-click Design by GitHub and…</text>
+<text x="788" y="459" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="400" fill="#d0dff2" text-anchor="start">release: v1.7.4 — kho đề chỉ nhận đáp án…</text>
+<text x="530" y="484.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="500" fill="#98b0d1" text-anchor="start">07:24</text>
+<text x="580" y="484.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#fde68a" text-anchor="start">55da15c</text>
+<text x="648" y="484.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#7dd3fc" text-anchor="start">Edunext_fe</text>
+<text x="788" y="484.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="400" fill="#d0dff2" text-anchor="start">release: v1.7.3 — kho đề bật mặc định…</text>
+<text x="530" y="510" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="500" fill="#98b0d1" text-anchor="start">07:12</text>
+<text x="580" y="510" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#fde68a" text-anchor="start">abc8ff5</text>
+<text x="648" y="510" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="600" fill="#7dd3fc" text-anchor="start">Edunext_fe</text>
+<text x="788" y="510" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.6" font-weight="400" fill="#d0dff2" text-anchor="start">release: v1.7.2 — không bỏ sót bài chưa…</text>
 </g>
 </svg>

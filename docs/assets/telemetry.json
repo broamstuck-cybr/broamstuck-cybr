@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-01T15:30:50Z",
+  "updatedAt": "2026-12-02T21:07:38Z",
   "username": "broamstuck-cybr",
   "display": "BroAmStuck",
   "metrics": {
     "bytes": 84071698,
     "bytesCompact": "84.1M",
-    "commits": 1050,
+    "commits": 1052,
     "stars": 38,
-    "contributions": 1088,
+    "contributions": 1090,
     "repos": 13
   },
   "streaks": {
     "longest": 20,
-    "current": 16,
+    "current": 17,
     "peak": 92,
     "weeks52": [
       0,
@@ -66,7 +66,7 @@
       28,
       69,
       106,
-      23
+      25
     ]
   },
   "days": {
@@ -436,7 +436,8 @@
     "2026-11-28": 27,
     "2026-11-29": 6,
     "2026-11-30": 14,
-    "2026-12-01": 3
+    "2026-12-01": 3,
+    "2026-12-02": 2
   },
   "langs5d": [
     {
@@ -526,6 +527,20 @@
   ],
   "events": [
     {
+      "sha": "c693525",
+      "repo": "locketgoldweb",
+      "message": "fix: remove SePay status bar from VietQR modal and restore close button",
+      "time": "14:11",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/c6935253ce06c82f8c324106fc0088907392d486"
+    },
+    {
+      "sha": "553bd30",
+      "repo": "locketgoldweb",
+      "message": "fix: remove manual payment button and lock VietQR modal until SePay confirms payment",
+      "time": "14:00",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/553bd30fab6744e6177f25116cc1edb2c760139b"
+    },
+    {
       "sha": "49d7508",
       "repo": "Edunext_fe",
       "message": "release: v1.7.4 \u2014 kho \u0111\u1ec1 ch\u1ec9 nh\u1eadn \u0111\u00e1p \u00e1n \u0111\u00fang, \u0111\u1ea9y th\u1eb3ng GitHub b\u1eb1ng token",
@@ -566,20 +581,6 @@
       "message": "docs: point README clone URL to nmanhquan78-ops/locketgoldweb",
       "time": "11:18",
       "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/f9a32773185c3dd7680d43294009fed25229be0c"
-    },
-    {
-      "sha": "13e5c80",
-      "repo": "locketgoldweb",
-      "message": "fix: switch orderCode to pure numeric LG######, persist SePay polling across modal/mobile switch, and add pending banner + manual refresh",
-      "time": "11:09",
-      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/13e5c80204f253fef4ce1a41b228fc9e4a8a44ff"
-    },
-    {
-      "sha": "90f88fa",
-      "repo": "locketgoldweb",
-      "message": "feat: add GitHub icon to Pixel Shiba menu and remove manual sleep button for autonomous napping",
-      "time": "07:39",
-      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/90f88fa66fe4e0af0f5e09ac0e08966799c649c8"
     }
   ],
   "forums": [
