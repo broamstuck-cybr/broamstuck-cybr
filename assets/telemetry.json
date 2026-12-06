@@ -1,21 +1,20 @@
 {
-  "updatedAt": "2026-12-05T07:09:00Z",
+  "updatedAt": "2026-12-06T06:57:16Z",
   "username": "broamstuck-cybr",
   "display": "BroAmStuck",
   "metrics": {
     "bytes": 85765698,
     "bytesCompact": "85.8M",
-    "commits": 1058,
+    "commits": 1063,
     "stars": 40,
-    "contributions": 1097,
+    "contributions": 1102,
     "repos": 14
   },
   "streaks": {
     "longest": 20,
-    "current": 0,
+    "current": 3,
     "peak": 92,
     "weeks52": [
-      0,
       0,
       0,
       0,
@@ -66,17 +65,11 @@
       28,
       69,
       106,
-      32
+      34,
+      3
     ]
   },
   "days": {
-    "2025-11-30": 0,
-    "2025-12-01": 0,
-    "2025-12-02": 0,
-    "2025-12-03": 0,
-    "2025-12-04": 0,
-    "2025-12-05": 0,
-    "2025-12-06": 0,
     "2025-12-07": 0,
     "2025-12-08": 0,
     "2025-12-09": 0,
@@ -440,7 +433,8 @@
     "2026-12-02": 2,
     "2026-12-03": 0,
     "2026-12-04": 7,
-    "2026-12-05": 0
+    "2026-12-05": 2,
+    "2026-12-06": 3
   },
   "langs5d": [
     {
@@ -530,6 +524,41 @@
   ],
   "events": [
     {
+      "sha": "ef61ea6",
+      "repo": "locketgoldweb",
+      "message": "feat: restore 3D tilted iPhone, streamline core sections & craft pixel Santa canvas sprites",
+      "time": "05:47",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/ef61ea6d6940301dde18562f4033e2e80feff7fd"
+    },
+    {
+      "sha": "c041759",
+      "repo": "locketgoldweb",
+      "message": "fix: allow same-origin framing for iPhone simulator in vercel.json",
+      "time": "03:18",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/c04175953a70d1ef925e330552cb0a16901410d1"
+    },
+    {
+      "sha": "6c503b5",
+      "repo": "locketgoldweb",
+      "message": "feat: upgrade interactive f_forumv3 iPhone, hidden seasons, CEO stickers & giant bottom signature",
+      "time": "02:38",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/6c503b54e78a5632364804c1eedf6f66a2a397b1"
+    },
+    {
+      "sha": "6b7a7dc",
+      "repo": "locketgoldweb",
+      "message": "feat: apply Montserrat, 4-season themes, f_forumv3 iPhone 18 Pro hero, storytelling & signature",
+      "time": "16:31",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/6b7a7dc55d971d84a140d3105686678713ad15f3"
+    },
+    {
+      "sha": "b66c20f",
+      "repo": "locketgoldweb",
+      "message": "feat: integrate Uplocket CTV DNS flow, 56 widget frames, and updated pricing",
+      "time": "15:35",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/b66c20ff1f9b8e33f63a97ae0d6ae80181be4c9a"
+    },
+    {
       "sha": "a4610e6",
       "repo": "remake",
       "message": "feat: full-viewport 3D universe game intro, auto 3s ecosystem cycle, and zoom-safe navbar",
@@ -549,41 +578,6 @@
       "message": "feat: restore authentic PinUI originals, CodeFronts Dynamic Island navbar, and chromatic liquid glass",
       "time": "08:35",
       "url": "https://github.com/broamstuck-cybr/remake/commit/ae1319de258b6c163f286f40e85cc3665ae4a6ab"
-    },
-    {
-      "sha": "0e5f8be",
-      "repo": "remake",
-      "message": "feat: centered 3D ecosystem intro, 5-chapter storytelling, 4s auto-collapse nav, Antipode gradient",
-      "time": "08:14",
-      "url": "https://github.com/broamstuck-cybr/remake/commit/0e5f8beef6ef2799cbe49f7c13df916591205c33"
-    },
-    {
-      "sha": "db6aa48",
-      "repo": "remake",
-      "message": "fix: synchronous Solar System mount for React StrictMode and glass label pills",
-      "time": "03:05",
-      "url": "https://github.com/broamstuck-cybr/remake/commit/db6aa48877ee9fad61fd9b33af6629ac3946afec"
-    },
-    {
-      "sha": "80789ac",
-      "repo": "remake",
-      "message": "feat: TeenSchools v2 liquid glass and spatial bento remake",
-      "time": "02:58",
-      "url": "https://github.com/broamstuck-cybr/remake/commit/80789ac13b4f52374c8b662d3aaf676a53845177"
-    },
-    {
-      "sha": "c693525",
-      "repo": "locketgoldweb",
-      "message": "fix: remove SePay status bar from VietQR modal and restore close button",
-      "time": "14:11",
-      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/c6935253ce06c82f8c324106fc0088907392d486"
-    },
-    {
-      "sha": "553bd30",
-      "repo": "locketgoldweb",
-      "message": "fix: remove manual payment button and lock VietQR modal until SePay confirms payment",
-      "time": "14:00",
-      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/553bd30fab6744e6177f25116cc1edb2c760139b"
     }
   ],
   "forums": [
