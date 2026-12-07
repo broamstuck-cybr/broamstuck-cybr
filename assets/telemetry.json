@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-06T06:57:16Z",
+  "updatedAt": "2026-12-07T07:32:00Z",
   "username": "broamstuck-cybr",
   "display": "BroAmStuck",
   "metrics": {
     "bytes": 85765698,
     "bytesCompact": "85.8M",
-    "commits": 1063,
+    "commits": 1067,
     "stars": 40,
-    "contributions": 1102,
+    "contributions": 1106,
     "repos": 14
   },
   "streaks": {
     "longest": 20,
-    "current": 3,
+    "current": 0,
     "peak": 92,
     "weeks52": [
       0,
@@ -66,7 +66,7 @@
       69,
       106,
       34,
-      3
+      7
     ]
   },
   "days": {
@@ -434,7 +434,8 @@
     "2026-12-03": 0,
     "2026-12-04": 7,
     "2026-12-05": 2,
-    "2026-12-06": 3
+    "2026-12-06": 7,
+    "2026-12-07": 0
   },
   "langs5d": [
     {
@@ -524,6 +525,34 @@
   ],
   "events": [
     {
+      "sha": "c50075e",
+      "repo": "locketgoldweb",
+      "message": "feat(mobile): move pricing packages right below hero on mobile while preserving desktop order",
+      "time": "08:54",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/c50075e33c6ff9a8fa00aabda48137d1fe15d900"
+    },
+    {
+      "sha": "d320247",
+      "repo": "locketgoldweb",
+      "message": "fix(intro): replay WelcomeSplash intro on every page visit and reload",
+      "time": "08:38",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/d32024785fdfb462ebfeeb049e79519b2ebf735b"
+    },
+    {
+      "sha": "e3ccc7a",
+      "repo": "locketgoldweb",
+      "message": "feat(craft): smooth global 3d phone tilt, festive xmas ornaments, 3d bank card and editorial perks",
+      "time": "08:34",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/e3ccc7a66f9734f4bf81fd8be522fc31e7bc8b75"
+    },
+    {
+      "sha": "07df96f",
+      "repo": "locketgoldweb",
+      "message": "feat(hero): restore 3d iphone effects and upgrade locket gold media showcase",
+      "time": "08:05",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/07df96f6e110801734103f7c78690f7c2009f919"
+    },
+    {
       "sha": "ef61ea6",
       "repo": "locketgoldweb",
       "message": "feat: restore 3D tilted iPhone, streamline core sections & craft pixel Santa canvas sprites",
@@ -550,34 +579,6 @@
       "message": "feat: apply Montserrat, 4-season themes, f_forumv3 iPhone 18 Pro hero, storytelling & signature",
       "time": "16:31",
       "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/6b7a7dc55d971d84a140d3105686678713ad15f3"
-    },
-    {
-      "sha": "b66c20f",
-      "repo": "locketgoldweb",
-      "message": "feat: integrate Uplocket CTV DNS flow, 56 widget frames, and updated pricing",
-      "time": "15:35",
-      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/b66c20ff1f9b8e33f63a97ae0d6ae80181be4c9a"
-    },
-    {
-      "sha": "a4610e6",
-      "repo": "remake",
-      "message": "feat: full-viewport 3D universe game intro, auto 3s ecosystem cycle, and zoom-safe navbar",
-      "time": "09:02",
-      "url": "https://github.com/broamstuck-cybr/remake/commit/a4610e64d1ec4d10a71bd274659d099263573450"
-    },
-    {
-      "sha": "72c0e91",
-      "repo": "remake",
-      "message": "feat: apply Split-Complementary Cosmic color theory and luminous silk mesh aurora",
-      "time": "08:51",
-      "url": "https://github.com/broamstuck-cybr/remake/commit/72c0e91ea29a52f17df47727232088c13a90fb8f"
-    },
-    {
-      "sha": "ae1319d",
-      "repo": "remake",
-      "message": "feat: restore authentic PinUI originals, CodeFronts Dynamic Island navbar, and chromatic liquid glass",
-      "time": "08:35",
-      "url": "https://github.com/broamstuck-cybr/remake/commit/ae1319de258b6c163f286f40e85cc3665ae4a6ab"
     }
   ],
   "forums": [
