@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-07T07:32:00Z",
+  "updatedAt": "2026-12-08T10:37:37Z",
   "username": "broamstuck-cybr",
   "display": "BroAmStuck",
   "metrics": {
-    "bytes": 85765698,
-    "bytesCompact": "85.8M",
-    "commits": 1067,
+    "bytes": 86329278,
+    "bytesCompact": "86.3M",
+    "commits": 1076,
     "stars": 40,
-    "contributions": 1106,
+    "contributions": 1115,
     "repos": 14
   },
   "streaks": {
     "longest": 20,
-    "current": 0,
+    "current": 1,
     "peak": 92,
     "weeks52": [
       0,
@@ -66,7 +66,7 @@
       69,
       106,
       34,
-      7
+      16
     ]
   },
   "days": {
@@ -435,15 +435,16 @@
     "2026-12-04": 7,
     "2026-12-05": 2,
     "2026-12-06": 7,
-    "2026-12-07": 0
+    "2026-12-07": 0,
+    "2026-12-08": 9
   },
   "langs5d": [
     {
       "name": "HTML",
       "bytes": 61497076,
       "bytesCompact": "61.5M",
-      "percent": 72,
-      "percentExact": 71.7,
+      "percent": 71,
+      "percentExact": 71.24,
       "repos": 5,
       "d2Volume": 0.88,
       "d3Breadth": 0.714,
@@ -454,10 +455,10 @@
     },
     {
       "name": "TypeScript",
-      "bytes": 11561994,
+      "bytes": 11573856,
       "bytesCompact": "11.6M",
       "percent": 13,
-      "percentExact": 13.48,
+      "percentExact": 13.41,
       "repos": 4,
       "d2Volume": 0.769,
       "d3Breadth": 0.571,
@@ -468,15 +469,15 @@
     },
     {
       "name": "JavaScript",
-      "bytes": 6479599,
-      "bytesCompact": "6.5M",
+      "bytes": 7020011,
+      "bytesCompact": "7.0M",
       "percent": 8,
-      "percentExact": 7.56,
+      "percentExact": 8.13,
       "repos": 7,
-      "d2Volume": 0.912,
+      "d2Volume": 0.915,
       "d3Breadth": 1.0,
       "d4Gravity": 1.0,
-      "d5Velocity": 0.992,
+      "d5Velocity": 0.994,
       "color": "#fbbf24",
       "highlight": "#fef9c3"
     },
@@ -484,8 +485,8 @@
       "name": "CSS",
       "bytes": 2951920,
       "bytesCompact": "3.0M",
-      "percent": 3,
-      "percentExact": 3.44,
+      "percent": 4,
+      "percentExact": 3.42,
       "repos": 5,
       "d2Volume": 0.777,
       "d3Breadth": 0.714,
@@ -499,12 +500,12 @@
       "bytes": 948920,
       "bytesCompact": "948.9K",
       "percent": 1,
-      "percentExact": 1.11,
+      "percentExact": 1.1,
       "repos": 5,
-      "d2Volume": 0.739,
+      "d2Volume": 0.738,
       "d3Breadth": 0.714,
       "d4Gravity": 0.708,
-      "d5Velocity": 0.831,
+      "d5Velocity": 0.83,
       "color": "#4ade80",
       "highlight": "#dcfce7"
     },
@@ -525,60 +526,60 @@
   ],
   "events": [
     {
-      "sha": "c50075e",
-      "repo": "locketgoldweb",
-      "message": "feat(mobile): move pricing packages right below hero on mobile while preserving desktop order",
-      "time": "08:54",
-      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/c50075e33c6ff9a8fa00aabda48137d1fe15d900"
+      "sha": "db2321b",
+      "repo": "Edunext_fe",
+      "message": "release: v1.9.1 \u2014 kh\u00f4ng \u0111\u1ecdc l\u1eddi khen th\u00e0nh \u0111\u1ec1, n\u1ed9p theo n\u1ed9i dung, nh\u1ecbp g\u1eedi 6s",
+      "time": "09:38",
+      "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/db2321bacb07eddca8419c2f5e10d002a3091bd9"
     },
     {
-      "sha": "d320247",
-      "repo": "locketgoldweb",
-      "message": "fix(intro): replay WelcomeSplash intro on every page visit and reload",
-      "time": "08:38",
-      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/d32024785fdfb462ebfeeb049e79519b2ebf735b"
+      "sha": "5aa3859",
+      "repo": "f_forumv3",
+      "message": "feat(admin,ai): multi-tunnel round-robin rotation and 24/7 cloud Gemini failover",
+      "time": "07:27",
+      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/5aa38596ab2901a5ee9f0f8310399394b53b0f90"
     },
     {
-      "sha": "e3ccc7a",
-      "repo": "locketgoldweb",
-      "message": "feat(craft): smooth global 3d phone tilt, festive xmas ornaments, 3d bank card and editorial perks",
-      "time": "08:34",
-      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/e3ccc7a66f9734f4bf81fd8be522fc31e7bc8b75"
+      "sha": "5775734",
+      "repo": "f_forumv3",
+      "message": "fix(colab): install unsloth with dependencies so unsloth_zoo is included",
+      "time": "06:45",
+      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/577573436baba2fb285eb2a6336d0b8c09b67ad7"
     },
     {
-      "sha": "07df96f",
-      "repo": "locketgoldweb",
-      "message": "feat(hero): restore 3d iphone effects and upgrade locket gold media showcase",
-      "time": "08:05",
-      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/07df96f6e110801734103f7c78690f7c2009f919"
+      "sha": "31f3537",
+      "repo": "f_forumv3",
+      "message": "fix(colab): auto-tune batch size and sequence length for T4 16GB vs L4/A100 GPUs",
+      "time": "06:37",
+      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/31f35374ec44d3c85237440a22c2e70f5495b3dc"
     },
     {
-      "sha": "ef61ea6",
-      "repo": "locketgoldweb",
-      "message": "feat: restore 3D tilted iPhone, streamline core sections & craft pixel Santa canvas sprites",
-      "time": "05:47",
-      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/ef61ea6d6940301dde18562f4033e2e80feff7fd"
+      "sha": "8b0d041",
+      "repo": "f_forumv3",
+      "message": "feat(colab,ai): add Qwen2.5-Coder Colab Pro training pack, 884-row Vault JSONL dataset & Strict Vault-Only mode",
+      "time": "06:19",
+      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/8b0d041a56169a5cc230a155fb321edcc4501090"
     },
     {
-      "sha": "c041759",
-      "repo": "locketgoldweb",
-      "message": "fix: allow same-origin framing for iPhone simulator in vercel.json",
-      "time": "03:18",
-      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/c04175953a70d1ef925e330552cb0a16901410d1"
+      "sha": "325d3b2",
+      "repo": "Edunext_fe",
+      "message": "release: v1.8.1 \u2014 ch\u1edd gi\u1eefa hai l\u01b0\u1ee3t c\u00f2n 0,6s, \u0111o tr\u00ean 5 b\u00e0i/5 m\u00f4n",
+      "time": "04:10",
+      "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/325d3b259fdfac74422e8b2c603f5303e4dba1d5"
     },
     {
-      "sha": "6c503b5",
-      "repo": "locketgoldweb",
-      "message": "feat: upgrade interactive f_forumv3 iPhone, hidden seasons, CEO stickers & giant bottom signature",
-      "time": "02:38",
-      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/6c503b54e78a5632364804c1eedf6f66a2a397b1"
+      "sha": "7ca2228",
+      "repo": "Edunext_fe",
+      "message": "release: v1.8.0 \u2014 ph\u1ea3n \u1ee9ng theo s\u1ef1 ki\u1ec7n, \u0111\u1ecdc \u00fd bot theo ch\u1eef v\u00e0 emoji, chuy\u1ec3n b\u00e0i theo th\u1ee9 t\u1ef1 g\u1ed1c",
+      "time": "04:01",
+      "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/7ca22285a7c3443703818a31144e0918bfdf8743"
     },
     {
-      "sha": "6b7a7dc",
+      "sha": "5ad3556",
       "repo": "locketgoldweb",
-      "message": "feat: apply Montserrat, 4-season themes, f_forumv3 iPhone 18 Pro hero, storytelling & signature",
-      "time": "16:31",
-      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/6b7a7dc55d971d84a140d3105686678713ad15f3"
+      "message": "feat: instant buy/settings modal, icon-only chrome, and multi-device animation performance optimization",
+      "time": "03:52",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/5ad35561f66c53e0e60b870eb87d432ff661c562"
     }
   ],
   "forums": [
