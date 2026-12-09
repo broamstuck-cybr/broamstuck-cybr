@@ -1,18 +1,18 @@
 {
-  "updatedAt": "2026-12-08T10:37:37Z",
+  "updatedAt": "2026-12-09T10:49:09Z",
   "username": "broamstuck-cybr",
   "display": "BroAmStuck",
   "metrics": {
-    "bytes": 86329278,
-    "bytesCompact": "86.3M",
-    "commits": 1076,
+    "bytes": 86353741,
+    "bytesCompact": "86.4M",
+    "commits": 1083,
     "stars": 40,
-    "contributions": 1115,
+    "contributions": 1122,
     "repos": 14
   },
   "streaks": {
     "longest": 20,
-    "current": 1,
+    "current": 2,
     "peak": 92,
     "weeks52": [
       0,
@@ -66,7 +66,7 @@
       69,
       106,
       34,
-      16
+      23
     ]
   },
   "days": {
@@ -436,7 +436,8 @@
     "2026-12-05": 2,
     "2026-12-06": 7,
     "2026-12-07": 0,
-    "2026-12-08": 9
+    "2026-12-08": 11,
+    "2026-12-09": 5
   },
   "langs5d": [
     {
@@ -444,7 +445,7 @@
       "bytes": 61497076,
       "bytesCompact": "61.5M",
       "percent": 71,
-      "percentExact": 71.24,
+      "percentExact": 71.22,
       "repos": 5,
       "d2Volume": 0.88,
       "d3Breadth": 0.714,
@@ -458,7 +459,7 @@
       "bytes": 11573856,
       "bytesCompact": "11.6M",
       "percent": 13,
-      "percentExact": 13.41,
+      "percentExact": 13.4,
       "repos": 4,
       "d2Volume": 0.769,
       "d3Breadth": 0.571,
@@ -469,10 +470,10 @@
     },
     {
       "name": "JavaScript",
-      "bytes": 7020011,
+      "bytes": 7044474,
       "bytesCompact": "7.0M",
       "percent": 8,
-      "percentExact": 8.13,
+      "percentExact": 8.16,
       "repos": 7,
       "d2Volume": 0.915,
       "d3Breadth": 1.0,
@@ -526,60 +527,60 @@
   ],
   "events": [
     {
+      "sha": "d643deb",
+      "repo": "locketgoldweb",
+      "message": "feat(catalog): add crisp SVG brand icons for all 16 sold-out accounts",
+      "time": "01:49",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/d643deb6c2294ab317d4832c7fec281cb46fd5b5"
+    },
+    {
+      "sha": "233ac3d",
+      "repo": "locketgoldweb",
+      "message": "feat(catalog): add muted sold-out symbolic digital accounts shelf below pricing",
+      "time": "01:46",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/233ac3d49ab805879c6a899f05e39478b9fb119e"
+    },
+    {
+      "sha": "b3b134a",
+      "repo": "locketgoldweb",
+      "message": "fix(guide): replace external uplocket link with native in-site install guide modal",
+      "time": "01:30",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/b3b134a4f81adc33dd82d250c9a806bfafee444f"
+    },
+    {
+      "sha": "4162093",
+      "repo": "locketgoldweb",
+      "message": "fix(trial): bind exact Uplocket 3-day free trial packageId and polish 0d error copy",
+      "time": "01:20",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/4162093d8b744002b2f74516f10d6d2e388803ff"
+    },
+    {
+      "sha": "6cd90c6",
+      "repo": "locketgoldweb",
+      "message": "feat: add 3-day free trial, fix mobile widget frame scroll, add install guide links and throttle canvas loops",
+      "time": "00:54",
+      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/6cd90c650f05b6480389d8f12212c85d9a24b881"
+    },
+    {
+      "sha": "cbee606",
+      "repo": "Edunext_fe",
+      "message": "fix(1.9.6): nh\u1eadn x\u00e9t \"ch\u01b0a nh\u1eadp c\u00e2u tr\u1ea3 l\u1eddi\" kh\u00f4ng c\u00f2n b\u1ecb h\u1ecfi l\u1ea1i nh\u01b0 \u0111\u1ec1 m\u1edbi",
+      "time": "14:28",
+      "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/cbee606d9c0b0c1d165d92eb3fd59065686b28ee"
+    },
+    {
+      "sha": "eaea574",
+      "repo": "Edunext_fe",
+      "message": "fix(1.9.5): kh\u00f4ng n\u1ed9p \u0111\u00e1p \u00e1n r\u1ed7ng, recheck 5s, kh\u00f4ng t\u1ef1 chuy\u1ec3n b\u00e0i gi\u1eefa ch\u1eebng",
+      "time": "14:12",
+      "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/eaea57418bcd8919b383c38426a3f2d729213772"
+    },
+    {
       "sha": "db2321b",
       "repo": "Edunext_fe",
       "message": "release: v1.9.1 \u2014 kh\u00f4ng \u0111\u1ecdc l\u1eddi khen th\u00e0nh \u0111\u1ec1, n\u1ed9p theo n\u1ed9i dung, nh\u1ecbp g\u1eedi 6s",
       "time": "09:38",
       "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/db2321bacb07eddca8419c2f5e10d002a3091bd9"
-    },
-    {
-      "sha": "5aa3859",
-      "repo": "f_forumv3",
-      "message": "feat(admin,ai): multi-tunnel round-robin rotation and 24/7 cloud Gemini failover",
-      "time": "07:27",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/5aa38596ab2901a5ee9f0f8310399394b53b0f90"
-    },
-    {
-      "sha": "5775734",
-      "repo": "f_forumv3",
-      "message": "fix(colab): install unsloth with dependencies so unsloth_zoo is included",
-      "time": "06:45",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/577573436baba2fb285eb2a6336d0b8c09b67ad7"
-    },
-    {
-      "sha": "31f3537",
-      "repo": "f_forumv3",
-      "message": "fix(colab): auto-tune batch size and sequence length for T4 16GB vs L4/A100 GPUs",
-      "time": "06:37",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/31f35374ec44d3c85237440a22c2e70f5495b3dc"
-    },
-    {
-      "sha": "8b0d041",
-      "repo": "f_forumv3",
-      "message": "feat(colab,ai): add Qwen2.5-Coder Colab Pro training pack, 884-row Vault JSONL dataset & Strict Vault-Only mode",
-      "time": "06:19",
-      "url": "https://github.com/broamstuck-cybr/f_forumv3/commit/8b0d041a56169a5cc230a155fb321edcc4501090"
-    },
-    {
-      "sha": "325d3b2",
-      "repo": "Edunext_fe",
-      "message": "release: v1.8.1 \u2014 ch\u1edd gi\u1eefa hai l\u01b0\u1ee3t c\u00f2n 0,6s, \u0111o tr\u00ean 5 b\u00e0i/5 m\u00f4n",
-      "time": "04:10",
-      "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/325d3b259fdfac74422e8b2c603f5303e4dba1d5"
-    },
-    {
-      "sha": "7ca2228",
-      "repo": "Edunext_fe",
-      "message": "release: v1.8.0 \u2014 ph\u1ea3n \u1ee9ng theo s\u1ef1 ki\u1ec7n, \u0111\u1ecdc \u00fd bot theo ch\u1eef v\u00e0 emoji, chuy\u1ec3n b\u00e0i theo th\u1ee9 t\u1ef1 g\u1ed1c",
-      "time": "04:01",
-      "url": "https://github.com/broamstuck-cybr/Edunext_fe/commit/7ca22285a7c3443703818a31144e0918bfdf8743"
-    },
-    {
-      "sha": "5ad3556",
-      "repo": "locketgoldweb",
-      "message": "feat: instant buy/settings modal, icon-only chrome, and multi-device animation performance optimization",
-      "time": "03:52",
-      "url": "https://github.com/nmanhquan78-ops/locketgoldweb/commit/5ad35561f66c53e0e60b870eb87d432ff661c562"
     }
   ],
   "forums": [
