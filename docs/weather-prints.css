@@ -1,0 +1,93 @@
+/* A specimen label below the dome, not another panel across the sky. */
+.sky-print {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% center;
+  pointer-events: none;
+}
+
+.sky-folio {
+  display: grid;
+  grid-template-columns: minmax(11rem, .6fr) minmax(16rem, 1fr);
+  align-items: center;
+  gap: .375rem 1rem;
+  padding: .5rem .75rem;
+  border-block-start: 1px solid #45433f;
+  background: linear-gradient(93deg, #131d2b 0%, #101624 65%, #141825 100%);
+}
+
+.sky-folio[hidden], .sky-print[hidden] {
+  display: none;
+}
+
+.sky-folio__mark {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: #f2e0bc;
+  font: 600 1.05rem/1.25 Georgia, serif;
+}
+
+.sky-folio__mark svg {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  color: #d0b483;
+}
+
+.sky-folio__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: .4rem;
+  min-width: 0;
+}
+
+.sky-folio__controls select,
+.sky-folio__controls button {
+  min-height: 44px;
+  min-width: 0;
+  padding: .35rem .56rem;
+  border: 1px solid #73716d;
+  border-radius: 6px;
+  background: #101625;
+  color: #f5eedf;
+  color-scheme: dark;
+  font: 600 1rem/1.2 var(--font-sans, system-ui, sans-serif);
+}
+
+.sky-folio__controls button {
+  background: #26232a;
+  color: #f9e2bb;
+  cursor: pointer;
+}
+
+.sky-folio__controls button:hover {
+  border-color: #e9c47f;
+  background: #312831;
+}
+
+.sky-folio__controls :focus-visible {
+  outline: 2px solid #f6d58f;
+  outline-offset: 2px;
+}
+
+.sky-folio__note {
+  grid-column: 1 / -1;
+  margin: .12rem 0 0;
+  color: #cad4e3;
+  font: italic .85rem/1.35 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .sky-print {
+    object-position: var(--print-focus, 50%) center;
+  }
+
+  .sky-folio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

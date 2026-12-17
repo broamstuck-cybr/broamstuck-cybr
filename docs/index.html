@@ -4,9 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>BroAmStuck (@broamstuck-cybr) — Van Gogh Calligraphic Observatory &amp; 3D Portfolio</title>
-  <meta name="description" content="Interactive 4K calligraphic Van Gogh Starry Night, Sunflowers and Provence Cypress observatory, 216x126 portrait, 3D stack architecture and Blender-sculpted 360-degree F-Forum models." />
+  <meta name="description" content="Interactive 4K calligraphic Van Gogh Starry Night, Sunflowers and Provence Cypress observatory, 216x126 portrait, interactive language loggia and hand-built 360-degree F-Forum models." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23040814'/%3E%3Cpath d='M12 3l2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6L12 3z' fill='%23fde047'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="weather-prints.css" />
+  <script type="module" src="weather-prints.js"></script>
 </head>
 <body>
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
@@ -17,9 +19,26 @@
     <header class="sky-observatory" aria-label="Interactive Starry Night, Solar System, Provence Cypresses and Sunflowers Sky">
       <div class="sky-dome">
         <canvas id="panorama-canvas" role="img" aria-label="Interactive 4K calligraphic synthesis of Van Gogh Starry Night, Solar System orbits, Provence cypresses and Sunflowers. Move or drag pointer to flow and gaze."></canvas>
+        <img id="sky-print-image" class="sky-print" alt="" aria-hidden="true" width="1168" height="236" decoding="async" hidden />
         <div id="sky-hud" class="sky-hud" hidden>
           <span id="sky-readout" class="sky-readout" aria-live="polite"></span>
         </div>
+      </div>
+      <div class="sky-folio" id="sky-folio" role="group" aria-label="Weather prints" hidden>
+        <label class="sky-folio__mark" for="sky-print-choice">
+          <svg viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor">
+            <path d="M11 1 21 11 11 21 1 11Z M11 5v12M5 11h12"/>
+            <path d="M11 7C11.5 9.6 12.4 10.5 15 11c-2.6.5-3.5 1.4-4 4-.5-2.6-1.4-3.5-4-4 2.6-.5 3.5-1.4 4-4Z" fill="currentColor"/>
+          </svg>
+          Weather prints
+        </label>
+        <div class="sky-folio__controls">
+          <select id="sky-print-choice" aria-describedby="sky-print-note" autocomplete="off">
+            <option value="">Original sky</option>
+          </select>
+          <button id="sky-print-action" type="button">Surprise me</button>
+        </div>
+        <p class="sky-folio__note" id="sky-print-note" aria-live="polite" aria-atomic="true">Ten imaginary landscapes. Pick a print or leave the original sky.</p>
       </div>
     </header>
 
@@ -59,50 +78,53 @@
         </div>
 
         <div class="core-right">
-          <div class="radar-metrics-row">
-            <div class="radar-box">
-              <div class="radar-top">
-                <h3 class="board-title">Stack Architecture</h3>
-                <span id="radar-readout" class="radar-readout" aria-live="polite"></span>
+          <div class="loggia-grid">
+            <section class="source-loggia" aria-labelledby="source-heading">
+              <div class="loggia-top">
+                <div>
+                  <h3 id="source-heading">Stack Architecture</h3>
+                  <small id="source-stamp"></small>
+                </div>
+                <svg viewBox="0 0 124 58" aria-hidden="true" class="loggia-dome">
+                  <path d="M18 4a12 12 0 1 0 14 16Q14 24 18 4M28 5q0 7 5 7-5 0-5 7 0-7-5-7 5 0 5-7" fill="#f7d791"/>
+                  <path d="M0 57Q17 34 35 37T80 43T124 39V57Z" fill="#214855"/>
+                  <path d="M38 37a22 22 0 0 1 44 0H38V55H82V37M60 15V3M54 15H66" fill="#193e58" stroke="#dfbe7f"/>
+                  <path d="M60 3L73 6 60 8Z" fill="#f6bc81"/>
+                  <path d="M60 16Q50 23 50 37H39Q41 20 60 16" fill="#477f86"/>
+                  <path d="M60 16Q70 23 70 37H81Q79 20 60 16" fill="#112941"/>
+                  <path d="M60 15V37M41 26Q60 34 79 26M35 37H85 M35 40H85" fill="none" stroke="#f5d497"/>
+                  <path d="M44 53V46 M52 53V46 M60 53V46 M68 53V46 M76 53V46" stroke="#fbd491" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M13 55L18 30 21 55M24 55L28 38 31 55M91 55L96 22 100 55M106 55L110 30 115 55" fill="#40766a"/>
+                  <path d="M85 4Q85 11 90 11 85 11 85 18 85 11 80 11 85 11 85 4 M110 12Q110 17 115 17 110 17 110 22 110 17 105 17 110 17 110 12" fill="#ffdfaa"/>
+                </svg>
               </div>
-              <canvas id="radar-canvas" tabindex="0" role="img" aria-label="Interactive 360-degree faceted polyhedral stack architecture crystal. Drag to orbit or select any language vertex."></canvas>
-            </div>
-
+              <div class="glass-strip" id="source-glass" aria-hidden="true"></div>
+              <div class="loggia-key">
+                <span>Language</span><span id="repo-unit">Repos</span>
+                <button type="button" aria-pressed="false" aria-controls="source-rows" id="source-units">Show bytes</button>
+              </div>
+              <ul id="source-rows" aria-label="Source share by language and repository count"></ul>
+            </section>
             <div class="metrics-stack" role="group" aria-label="Engineering metrics">
-              <button type="button" class="metric-card" data-metric="chars">
-                <span id="val-chars" class="metric-val metric-val--gold">81.1M</span>
-                <span class="metric-lbl">Source</span>
-              </button>
-              <button type="button" class="metric-card" data-metric="commits">
-                <span id="val-commits" class="metric-val">968</span>
-                <span class="metric-lbl">Commits</span>
-              </button>
-              <button type="button" class="metric-card" data-metric="stars">
-                <span class="metric-val metric-val--gold">
-                  <span id="val-stars">21</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.86L12 17.77 5.82 21 7 14.14 2 9.27l7.1-1.01L12 2z" />
-                  </svg>
-                </span>
-                <span class="metric-lbl">Stars</span>
-              </button>
-              <button type="button" class="metric-card" data-metric="contribs">
-                <span id="val-contribs" class="metric-val metric-val--ok">1,003</span>
-                <span class="metric-lbl">Total</span>
-              </button>
+              <div id="public-disk" hidden>
+                <span id="val-disk"></span>Est. size · incl. forks
+                <small id="disk-stamp"></small>
+              </div>
+              <div><span id="val-chars"></span>Measured source</div>
+              <div><span id="val-stars"></span>Stars</div>
+              <div><span id="val-commits"></span>Commits</div>
+              <div><span id="val-contribs"></span>Contributions</div>
             </div>
           </div>
-
-          <div class="console-box">
+          <section class="console-box" aria-labelledby="push-heading">
             <div class="console-bar">
-              <span class="console-prompt">
-                <span class="console-prompt__sigil">$</span>
-                <span>gh activity</span>
-              </span>
-              <button type="button" class="chip-btn" id="console-sync-btn">Sync</button>
+              <h3 id="push-heading"><span aria-hidden="true">&gt;_</span> Public push log</h3>
+              <small id="log-stamp"></small>
+              <button type="button" id="log-group" aria-pressed="false" aria-controls="console-list">By repo</button>
             </div>
-            <div id="console-list" class="console-list" aria-live="polite"></div>
-          </div>
+            <div id="console-list" aria-live="polite"></div>
+            <button type="button" id="log-length" aria-expanded="false" aria-controls="console-list" hidden>All records</button>
+          </section>
         </div>
       </div>
     </section>
@@ -110,7 +132,7 @@
     <section class="trilogy-grid" aria-label="Interactive 360-degree 3D F-Forum Architecture">
       <article class="forum-card">
         <div class="forum-viewport">
-          <canvas id="stage-v3" class="stage-canvas" tabindex="0" role="img" aria-label="Interactive 360-degree 3D Glass Villa model for F-Forum v3. Drag to orbit or scroll to zoom."></canvas>
+          <canvas id="stage-v3" class="stage-canvas" tabindex="0" role="img" aria-label="Interactive 360-degree 3D Workbench model for F-Forum v3. Drag to orbit or scroll to zoom."></canvas>
           <button type="button" class="mini-btn viewport-expand" data-expand-3d="v3" aria-label="Expand F-Forum v3 360-degree stage">360&deg;</button>
         </div>
         <div class="forum-content">
@@ -136,7 +158,7 @@
 
       <article class="forum-card">
         <div class="forum-viewport">
-          <canvas id="stage-v2" class="stage-canvas" tabindex="0" role="img" aria-label="Interactive 360-degree 3D Twin-Pylon Catenary Suspension Viaduct model for F-Forum v2. Drag to orbit or scroll to zoom."></canvas>
+          <canvas id="stage-v2" class="stage-canvas" tabindex="0" role="img" aria-label="Interactive 360-degree 3D Lineage Bridge model for the F-Forum v2 archive. Drag to orbit or scroll to zoom."></canvas>
           <button type="button" class="mini-btn viewport-expand" data-expand-3d="v2" aria-label="Expand F-Forum v2 360-degree stage">360&deg;</button>
         </div>
         <div class="forum-content">
@@ -144,7 +166,7 @@
             <div class="forum-title-row">
               <h3 class="forum-title">F-Forum v2</h3>
             </div>
-            <p class="forum-desc">Twin-pylon catenary suspension viaduct.</p>
+            <p class="forum-desc">Lineage bridge · development archive.</p>
           </div>
           <div class="forum-footer">
             <span class="forum-meta">
@@ -160,7 +182,7 @@
 
       <article class="forum-card">
         <div class="forum-viewport">
-          <canvas id="stage-v1" class="stage-canvas" tabindex="0" role="img" aria-label="Interactive 360-degree 3D Campus Codex Sanctuary model for F-Forum v1. Drag to orbit or scroll to zoom."></canvas>
+          <canvas id="stage-v1" class="stage-canvas" tabindex="0" role="img" aria-label="Interactive 360-degree 3D Campus reading pavilion model for F-Forum v1. Drag to orbit or scroll to zoom."></canvas>
           <button type="button" class="mini-btn viewport-expand" data-expand-3d="v1" aria-label="Expand F-Forum v1 360-degree stage">360&deg;</button>
         </div>
         <div class="forum-content">

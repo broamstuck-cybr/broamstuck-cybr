@@ -4,6 +4,7 @@ import math
 import os
 
 FONT_MONO = "'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace"
+FONT_SERIF = "Georgia, 'Times New Roman', serif"
 FONT_DISPLAY = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif"
 
 BG_NIGHT = "#040917"

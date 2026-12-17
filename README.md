@@ -9,7 +9,7 @@
 </a>
 
 <p align="center">
-  <a href="https://fforum3.vercel.app"><img src="assets/card-fforum-v3.svg" alt="F-Forum v3 — 7,750 UI/3D specimens, live studio and chat" width="32.4%" /></a>&nbsp;<a href="https://github.com/broamstuck-cybr/F-Forum_v2"><img src="assets/card-fforum-v2.svg" alt="F-Forum v2 — Twin-pylon catenary suspension viaduct" width="32.4%" /></a>&nbsp;<a href="https://f-forum.vercel.app"><img src="assets/card-fforum-v1.svg" alt="F-Forum v1 — Campus Q&amp;A, math codex, clubs and live chat" width="32.4%" /></a>
+  <a href="https://fforum3.vercel.app"><img src="assets/card-fforum-v3.svg" alt="F-Forum v3 — Workbench: live studio and UI/3D gallery" width="32.4%" /></a>&nbsp;<a href="https://github.com/broamstuck-cybr/F-Forum_v2"><img src="assets/card-fforum-v2.svg" alt="F-Forum v2 — Lineage bridge: development archive" width="32.4%" /></a>&nbsp;<a href="https://f-forum.vercel.app"><img src="assets/card-fforum-v1.svg" alt="F-Forum v1 — Campus: Q&amp;A, math codex and clubs" width="32.4%" /></a>
 </p>
 
 <a href="https://broamstuck-cybr.github.io/broamstuck-cybr/">

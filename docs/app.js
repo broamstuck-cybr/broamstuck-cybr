@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT
-// WHY: Coordinates the calligraphic Van Gogh sky/garden engine, sculpted contribution constellation, 4K portrait, stack crystal, 4-state console, and Blender 3D stages.
+// WHY: Coordinates the calligraphic Van Gogh sky/garden engine, sculpted contribution constellation, 4K portrait, source loggia, push log, and Blender 3D stages.
 
 import { LiquidStarrySky, drawTaperedImpastoStroke } from "./sky-engine.js";
-import { PortraitStage as LegacyPortraitStage, Radar5DStage, Forum3DStage } from "./models-3d.js";
+import { PortraitStage as LegacyPortraitStage, Forum3DStage } from "./models-3d.js";
+import { mountLoggia } from "./loggia.js";
 import { StarlightPixelDog } from "./pixel-dog.js";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -753,7 +754,7 @@ async function initObservatory() {
     list.innerHTML = "";
     const panel = document.createElement("div");
     panel.className = "state-panel";
-    panel.innerHTML = `<strong>Observatory data bundle unavailable (${err.message}).</strong><span>Verify assets/*.json or retry loading.</span>`;
+    panel.textContent = "Observatory data unavailable.";
     const retry = document.createElement("button");
     retry.type = "button";
     retry.className = "chip-btn is-active";
@@ -779,7 +780,6 @@ async function initObservatory() {
 
   document.getElementById("mat-total").textContent = Number(telemetry.metrics.contributions).toLocaleString("en-US");
   document.getElementById("mat-streak").textContent = `${telemetry.streaks.longest}d`;
-  document.getElementById("val-chars").textContent = telemetry.metrics.bytesCompact;
   document.getElementById("val-commits").textContent = Number(telemetry.metrics.commits).toLocaleString("en-US");
   document.getElementById("val-stars").textContent = String(telemetry.metrics.stars);
   document.getElementById("val-contribs").textContent = Number(telemetry.metrics.contributions).toLocaleString("en-US");
@@ -822,181 +822,7 @@ async function initObservatory() {
     rawPortraitRender();
   };
 
-  const radarReadout = document.getElementById("radar-readout");
-  const updateRadarReadout = (selectedName) => {
-    if (!selectedName) {
-      radarReadout.innerHTML = `${telemetry.metrics.repos} repos &middot; ${telemetry.metrics.bytesCompact}`;
-      return;
-    }
-    const found = telemetry.langs5d.find((l) => l.name === selectedName);
-    if (found) {
-      radarReadout.innerHTML = `<strong>${found.name}</strong> &middot; ${found.bytesCompact} (${found.percentExact}%) &middot; ${found.repos} repos`;
-    }
-  };
-
-  const radarStage = new Radar5DStage(document.getElementById("radar-canvas"), telemetry.langs5d, updateRadarReadout);
-  const rawRadarResize = radarStage._resize.bind(radarStage);
-  const rawRadarRender = radarStage.render.bind(radarStage);
-  let radarTick = 0;
-  let radarForce = true;
-  radarStage._resize = () => {
-    radarForce = true;
-    rawRadarResize();
-  };
-  radarStage.render = () => {
-    if (radarForce || radarStage.reducedMotion || radarStage.dragging || radarStage.hovered) {
-      radarForce = false;
-      rawRadarRender();
-      return;
-    }
-    radarTick = (radarTick + 1) % 3;
-    if (radarTick !== 1) return;
-    rawRadarRender();
-  };
-  const rawSetSel = radarStage.setSelected.bind(radarStage);
-  radarStage.setSelected = (name) => {
-    radarForce = true;
-    rawSetSel(name);
-  };
-  updateRadarReadout(null);
-
-  const metricCards = document.querySelectorAll(".metric-card");
-  metricCards.forEach((card) => {
-    card.addEventListener("click", () => {
-      metricCards.forEach((c) => c.classList.toggle("is-active", c === card));
-      const key = card.dataset.metric;
-      if (key === "chars") radarStage.setSelected("HTML");
-      else if (key === "stars") sky.focusBody("sun");
-      else radarStage.setSelected(null);
-    });
-  });
-
-  const snapshotEvents = Array.isArray(telemetry.events) ? [...telemetry.events] : [];
-  let eventsPool = [...snapshotEvents];
-  let consoleState = eventsPool.length ? "populated" : "empty";
-  const consoleList = document.getElementById("console-list");
-
-  const restoreSnapshot = () => {
-    eventsPool = [...snapshotEvents];
-    consoleState = eventsPool.length ? "populated" : "empty";
-    renderConsole();
-  };
-
-  const renderConsole = () => {
-    consoleList.innerHTML = "";
-    if (consoleState === "loading") {
-      for (let i = 0; i < 4; i++) {
-        const sk = document.createElement("div");
-        sk.className = "skeleton-line";
-        consoleList.appendChild(sk);
-      }
-      const note = document.createElement("span");
-      note.className = "radar-readout";
-      note.textContent = "Syncing public GitHub events…";
-      consoleList.appendChild(note);
-      return;
-    }
-
-    if (consoleState === "error") {
-      const errPanel = document.createElement("div");
-      errPanel.className = "state-panel";
-      errPanel.innerHTML = "<strong>GitHub API rate-limited or offline.</strong><span>Restore verified local snapshot.</span>";
-      const restoreBtn = document.createElement("button");
-      restoreBtn.type = "button";
-      restoreBtn.className = "chip-btn is-active";
-      restoreBtn.textContent = "Restore Snapshot";
-      restoreBtn.addEventListener("click", restoreSnapshot);
-      errPanel.appendChild(restoreBtn);
-      consoleList.appendChild(errPanel);
-      return;
-    }
-
-    if (consoleState === "empty" || !eventsPool.length) {
-      const emptyPanel = document.createElement("div");
-      emptyPanel.className = "state-panel";
-      emptyPanel.innerHTML = "<strong>No recent public push events.</strong><span>Restore verified local snapshot or sync again.</span>";
-      const resetBtn = document.createElement("button");
-      resetBtn.type = "button";
-      resetBtn.className = "chip-btn is-active";
-      resetBtn.textContent = "Restore Snapshot";
-      resetBtn.addEventListener("click", restoreSnapshot);
-      emptyPanel.appendChild(resetBtn);
-      consoleList.appendChild(emptyPanel);
-      return;
-    }
-
-    eventsPool.slice(0, 5).forEach((ev) => {
-      const row = document.createElement("a");
-      row.className = "console-row";
-      row.href = ev.url || `https://github.com/${telemetry.username}/${ev.repo}`;
-      row.target = "_blank";
-      row.rel = "noopener noreferrer";
-
-      const tSpan = document.createElement("span");
-      tSpan.className = "console-time";
-      tSpan.textContent = ev.time;
-
-      const sSpan = document.createElement("span");
-      sSpan.className = "console-sha";
-      sSpan.textContent = ev.sha;
-
-      const rSpan = document.createElement("span");
-      rSpan.className = "console-repo";
-      rSpan.textContent = ev.repo;
-
-      const mSpan = document.createElement("span");
-      mSpan.className = "console-msg";
-      mSpan.textContent = ev.message;
-
-      row.append(tSpan, sSpan, rSpan, mSpan);
-      consoleList.appendChild(row);
-    });
-  };
-
-  document.getElementById("console-sync-btn").addEventListener("click", async () => {
-    consoleState = "loading";
-    renderConsole();
-    try {
-      // Keep the live view subject-free and limited to current public owner repos.
-      const owner = "broamstuck-cybr";
-      const base = `https://api.github.com/users/${owner}`;
-      const catalog = await fetch(`${base}/repos?type=owner&per_page=100`, { credentials: "omit" });
-      if (!catalog.ok) throw new Error(`HTTP ${catalog.status}`);
-      const allowed = new Set((await catalog.json())
-        .filter((row) => row.private === false && row.visibility === "public"
-          && row.owner?.login === owner && /^[\w.-]+$/.test(row.name))
-        .map((row) => `${owner}/${row.name}`));
-      const res = await fetch(`${base}/events/public?per_page=30`, { credentials: "omit" });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const rawEvents = await res.json();
-      const fresh = [];
-      const seen = new Set();
-      for (const ev of rawEvents) {
-        if (ev.type !== "PushEvent" || ev.public !== true || !ev.payload || !allowed.has(ev.repo?.name)) continue;
-        const refs = Array.isArray(ev.payload.commits) && ev.payload.commits.length
-          ? [...ev.payload.commits].reverse() : [{ sha: ev.payload.head }];
-        for (const { sha } of refs) {
-          if (!/^[a-f0-9]{40}$/.test(sha) || /^0+$/.test(sha) || seen.has(sha)) continue;
-          seen.add(sha);
-          fresh.push({
-            sha: sha.slice(0, 7),
-            repo: ev.repo.name.split("/")[1],
-            message: "Public push",
-            time: ev.created_at?.match(/T(\d\d:\d\d)/)?.[1] || "--:--",
-            url: `https://github.com/${ev.repo.name}/commit/${sha}`
-          });
-        }
-      }
-      eventsPool = fresh;
-      consoleState = fresh.length ? "populated" : "empty";
-      renderConsole();
-    } catch {
-      consoleState = "error";
-      renderConsole();
-    }
-  });
-
-  renderConsole();
+  mountLoggia(telemetry);
 
   const cardSky = vgScene.sky || vgScene.panorama;
   const forumStages = [

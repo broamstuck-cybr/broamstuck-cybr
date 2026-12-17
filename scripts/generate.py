@@ -10,6 +10,8 @@ import urllib.request
 from atlas import CATALOG_QUERY, refresh_safely, snapshot
 from build_portrait import render_portrait_svg
 from cards import render_flagship_cards
+from loggia import gallery_rail, loggia
+from profile_tideglass import tideglass
 from pixel_dog_svg import (
     core_stage_butterfly_cameo,
     flora_butterfly_defs,
@@ -18,7 +20,6 @@ from pixel_dog_svg import (
     starry_matrix_pup,
 )
 from theme import (
-    BG_CONSOLE,
     BORDER_SUBTLE,
     BORDER_WARM,
     CADMIUM,
@@ -28,14 +29,12 @@ from theme import (
     EMERALD_SOFT,
     FIREFLY_GOLD,
     FONT_DISPLAY,
-    FONT_MONO,
     INK_MUTED,
     INK_PRIMARY,
     INK_SECOND,
     IVORY,
     IVORY_WARM,
     LANG_PALETTE,
-    MILKY_CORE,
     REDUCED_MOTION_STYLE,
     SKY_SOFT,
     TEAL_MIST,
@@ -48,7 +47,6 @@ from theme import (
     raw_text,
     render_day_night_cycle,
     render_giant_meteors,
-    shade_hex,
     solar_system_orrery,
     star_path,
     text,
@@ -133,16 +131,6 @@ def repo_label(full_name):
     return (full_name or "").split("/")[-1]
 
 
-def truncate_clean(body, max_len):
-    text_s = (body or "").strip()
-    if len(text_s) <= max_len:
-        return text_s
-    cut = text_s[: max_len - 1]
-    if " " in cut and cut.rfind(" ") >= max_len // 2:
-        cut = cut[: cut.rfind(" ")]
-    return cut.rstrip(" ,;:-/.") + "…"
-
-
 def collect_events(catalog, limit=8):
     """Only project public pushes from the verified inventory. No raw commit subjects."""
     try:
@@ -166,7 +154,9 @@ def collect_events(catalog, limit=8):
                 continue
             seen.add(sha)
             stamp = clock(event.get("created_at"))
-            rows.append({"sha": sha[:7], "repo": repo_label(name), "message": "Public push",
+            day = (event.get("created_at") or "")[:10]
+            rows.append({"day": day if re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day) else "",
+                         "sha": sha[:7], "repo": repo_label(name), "message": "Public push",
                          "time": stamp if re.fullmatch(r"[0-9]{2}:[0-9]{2}", stamp) else "--:--",
                          "url": "https://github.com/%s/commit/%s" % (name, sha)})
             if len(rows) >= limit:
@@ -213,6 +203,7 @@ def collect():
             user = result["data"]["user"]
             if not result.get("errors"):
                 data["catalog"] = user.get("catalog")
+            data["source_date"] = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
             collection = user.get("contributionsCollection") or {}
             calendar = collection.get("contributionCalendar") or {}
             data["total"] = int(calendar.get("totalContributions") or 0)
@@ -259,6 +250,7 @@ def collect():
     if not data["days"]:
         cached = load_cached_telemetry()
         if cached:
+            data["source_date"] = (cached.get("sourceDate") or cached.get("updatedAt") or "")[:10]
             m = cached.get("metrics") or {}
             data["days"] = cached.get("days") or {}
             data["weeks"] = ((cached.get("streaks") or {}).get("weeks52")) or []
@@ -270,7 +262,7 @@ def collect():
             for l in cached.get("langs5d") or []:
                 nm = l["name"]
                 data["langs"].append((nm, int(l.get("bytes") or 0)))
-                data["lang_repos"][nm] = int(l.get("repos") or 1)
+                data["lang_repos"][nm] = max(0, int(l.get("repos") or 0))
                 data["lang_stars"][nm] = max(1, int(round((float(l.get("d4Gravity") or 0.5) - 0.38) * 10)))
             data["langs"].sort(key=lambda item: item[1], reverse=True)
             for f in cached.get("forums") or []:
@@ -381,6 +373,7 @@ def starry_matrix_svg(day_map, total_contribs, streaks):
     parts.extend(solar_system_orrery(cx=560.0, cy=118.0, scale_x=296.0, scale_y=56.0, tilt_deg=-9.5, opacity=0.78))
     parts.append("</g>")
     parts.extend(render_day_night_cycle("mat", width, height, [(16, 16, 1168, 236, "sky")]))
+    parts.extend(tideglass())
     parts.extend(
         render_giant_meteors(
             "mat",
@@ -551,192 +544,6 @@ def starry_matrix_svg(day_map, total_contribs, streaks):
     return "\n".join(parts)
 
 
-def _project_so4_5d(cx, cy, x, y, z, w_coord=1.0, hyper_angle=0.52):
-    ca, sa = math.cos(hyper_angle), math.sin(hyper_angle)
-    x4 = x * ca - w_coord * 18.0 * sa
-    w4 = (x / 98.0) * sa + w_coord * ca
-    z4 = z * math.cos(hyper_angle * 0.5) + w_coord * 14.0 * math.sin(hyper_angle * 0.5)
-
-    w_scale = 1.0 / max(0.55, 1.36 - 0.30 * w4)
-    xw = x4 * w_scale
-    yw = y * w_scale
-    zw = z4 * w_scale
-
-    yaw = math.radians(-24.0)
-    tilt = math.radians(56.0)
-    rx = xw * math.cos(yaw) - yw * math.sin(yaw)
-    ry = xw * math.sin(yaw) + yw * math.cos(yaw)
-    sx = cx + rx
-    sy = cy + ry * math.cos(tilt) - zw * math.sin(tilt)
-    return sx, sy, ry
-
-
-def render_stack_crystal(langs, lang_repos, lang_stars):
-    cx, cy = 712.0, 206.0
-    radius_max = 94.0
-    crown_z = 58.0
-    apex_z = 74.0
-
-    axes = ["HTML", "TypeScript", "JavaScript", "CSS", "Python", "Shell"]
-    lang_map = dict(langs)
-    pcts = lang_percentages(langs)
-    pct_map = {name: pcts[i] for i, (name, _) in enumerate(langs)}
-    total_bytes = sum(size for _, size in langs) or 1
-    max_repos = max([lang_repos.get(a, 1) for a in axes] + [1])
-    max_stars = max([lang_stars.get(a, 1) for a in axes] + [1])
-
-    elems = [
-        text(508, 42, "Stack Architecture", INK_PRIMARY, 14.0, "start", "700", "", FONT_DISPLAY),
-        '<ellipse cx="%s" cy="%s" rx="146" ry="96" fill="url(#core-crystal-glow)" pointer-events="none"/>' % (num(cx, 1), num(cy - 6.0, 1)),
-    ]
-
-    arm_pts = []
-    for deg in range(0, 360, 6):
-        rad = math.radians(deg)
-        px, py, _ = _project_so4_5d(cx, cy, math.cos(rad) * (radius_max * 1.12), math.sin(rad) * (radius_max * 1.12), 0.0, 1.0, 0.0)
-        arm_pts.append((px, py))
-        if deg % 15 == 0:
-            in_len = 0.99 if deg % 60 == 0 else 1.05
-            ix, iy, _ = _project_so4_5d(cx, cy, math.cos(rad) * (radius_max * in_len), math.sin(rad) * (radius_max * in_len), 0.0, 1.0, 0.0)
-            elems.append(
-                '<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="%s" stroke-opacity="%s"/>'
-                % (num(ix, 1), num(iy, 1), num(px, 1), num(py, 1), CREAM if deg % 60 == 0 else SKY_SOFT, "0.95" if deg % 60 == 0 else "0.55", "0.84" if deg % 60 == 0 else "0.42")
-            )
-    elems.append(
-        '<polygon points="%s" fill="#061226" fill-opacity="0.90" stroke="%s" stroke-width="0.95"/>'
-        % (" ".join("%s,%s" % (num(px, 1), num(py, 1)) for px, py in arm_pts), BORDER_WARM)
-    )
-
-    for ring_f in (0.32, 0.56, 0.80, 1.00):
-        h_pts = []
-        for i in range(6):
-            ang = -math.pi / 2.0 + i * math.pi / 3.0
-            sx, sy, _ = _project_so4_5d(cx, cy, math.cos(ang) * radius_max * ring_f, math.sin(ang) * radius_max * ring_f, 0.0, 1.0, 0.0)
-            h_pts.append("%s,%s" % (num(sx, 1), num(sy, 1)))
-        elems.append('<polygon points="%s" fill="none" stroke="%s" stroke-width="0.65"/>' % (" ".join(h_pts), BORDER_WARM if ring_f >= 0.8 else BORDER_SUBTLE))
-
-    origin_x, origin_y, _ = _project_so4_5d(cx, cy, 0.0, 0.0, 0.0, 1.0, 0.0)
-    zenith_x, zenith_y, zenith_d = _project_so4_5d(cx, cy, 0.0, 0.0, apex_z, 1.0, 0.0)
-    inner_zen_x, inner_zen_y, inner_zen_d = _project_so4_5d(cx, cy, 0.0, 0.0, apex_z * 0.58, -0.75, 0.42)
-
-    outer_verts = []
-    inner_verts = []
-    crown_anchors = []
-    base_anchors = []
-
-    for i, axis in enumerate(axes):
-        ang = -math.pi / 2.0 + i * math.pi / 3.0
-        b_size = lang_map.get(axis, 0)
-        r_count = lang_repos.get(axis, 0)
-        s_weight = lang_stars.get(axis, 0)
-
-        log_byte_norm = math.log10(max(1.0, b_size)) / math.log10(max(10.0, total_bytes)) if b_size > 0 else 0.15
-        norm_repos = (r_count / float(max_repos)) if r_count > 0 else 0.16
-        composite = 0.62 * log_byte_norm + 0.38 * norm_repos
-        reach = 0.36 + 0.62 * min(1.0, composite)
-        elev = 16.0 + crown_z * (0.42 * log_byte_norm + 0.58 * norm_repos)
-        norm_grav = 0.38 + 0.56 * (s_weight / float(max_stars))
-
-        wx = math.cos(ang) * radius_max * reach
-        wy = math.sin(ang) * radius_max * reach
-        vx, vy, depth = _project_so4_5d(cx, cy, wx, wy, elev, 1.0, 0.0)
-        bx, by, bdepth = _project_so4_5d(cx, cy, wx, wy, 0.0, 1.0, 0.0)
-        ix, iy, idepth = _project_so4_5d(
-            cx, cy,
-            wx * (0.58 * (0.68 + 0.32 * norm_grav)),
-            wy * (0.58 * (0.68 + 0.32 * norm_grav)),
-            elev * 0.56 + 9.0,
-            -0.75,
-            0.42,
-        )
-
-        ax_b = _project_so4_5d(cx, cy, math.cos(ang) * radius_max, math.sin(ang) * radius_max, 0.0, 1.0, 0.0)[:2]
-        ax_c = _project_so4_5d(cx, cy, math.cos(ang) * radius_max, math.sin(ang) * radius_max, crown_z, 1.0, 0.0)[:2]
-        base_anchors.append(ax_b)
-        crown_anchors.append(ax_c)
-        elems.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="0.8"/>' % (num(origin_x, 1), num(origin_y, 1), num(ax_b[0], 1), num(ax_b[1], 1), BORDER_SUBTLE))
-
-        outer_verts.append({"i": i, "axis": axis, "vx": vx, "vy": vy, "bx": bx, "by": by, "depth": depth, "bdepth": bdepth})
-        inner_verts.append({"i": i, "axis": axis, "ix": ix, "iy": iy, "depth": idepth})
-
-    facets = []
-    outer_tones = ("#fb923c", "#38bdf8", "#fbbf24", "#2dd4bf", "#4ade80", "#818cf8")
-    facet_light = (0.94, 1.18, 1.24, 1.04, 0.78, 0.84)
-    for i in range(6):
-        j = (i + 1) % 6
-        vi, vj = outer_verts[i], outer_verts[j]
-        ii, ij = inner_verts[i], inner_verts[j]
-        in_depth = (inner_zen_d + ii["depth"] + ij["depth"]) / 3.0 - 4.0
-        facets.append((in_depth, "inner4d", [(inner_zen_x, inner_zen_y), (ii["ix"], ii["iy"]), (ij["ix"], ij["iy"])], CERULEAN if i % 2 == 0 else CADMIUM, 0.38, MILKY_CORE, 0.88))
-        sk_depth = (vi["bdepth"] + vj["bdepth"] + vi["depth"] + vj["depth"]) / 4.0 - 2.0
-        sk_lit = shade_hex("#102f58", facet_light[i], 0.06 if i in (1, 2) else 0.0)
-        facets.append((sk_depth, "skirt", [(vi["bx"], vi["by"]), (vj["bx"], vj["by"]), (vj["vx"], vj["vy"]), (vi["vx"], vi["vy"])], sk_lit, 0.48 if i in (1, 2, 3) else 0.32, TEAL_MIST, 0.58))
-        rf_depth = (zenith_d + vi["depth"] + vj["depth"]) / 3.0
-        is_front = (vi["vy"] + vj["vy"]) / 2.0 > cy - 8.0
-        rf_col = shade_hex(outer_tones[i], facet_light[i], 0.14 if i in (1, 2) else 0.02)
-        rf_op = 0.36 if i in (1, 2) else (0.28 if is_front else 0.17)
-        facets.append((rf_depth, "roof", [(zenith_x, zenith_y), (vi["vx"], vi["vy"]), (vj["vx"], vj["vy"])], rf_col, rf_op, IVORY_WARM if is_front else SKY_SOFT, 0.92 if is_front else 0.62))
-
-    facets.sort(key=lambda item: item[0])
-    for _, kind, pts, f_col, f_op, s_col, s_op in facets:
-        pts_s = " ".join("%s,%s" % (num(px, 1), num(py, 1)) for px, py in pts)
-        sw = "0.96" if kind == "roof" else ("0.82" if kind == "inner4d" else "0.68")
-        elems.append('<polygon points="%s" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="%s" stroke-opacity="%s" stroke-linejoin="round"/>' % (pts_s, f_col, num(f_op, 2), s_col, sw, num(s_op, 2)))
-
-    for i in range(6):
-        ov, iv = outer_verts[i], inner_verts[i]
-        elems.append('<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="0.88" stroke-opacity="0.90"/>' % (num(iv["ix"], 1), num(iv["iy"], 1), num(ov["vx"], 1), num(ov["vy"], 1), CADMIUM if i % 2 == 0 else TEAL_MIST))
-
-    rim_pts = " ".join("%s,%s" % (num(v["vx"], 1), num(v["vy"], 1)) for v in outer_verts)
-    elems.append('<polygon points="%s" fill="none" stroke="%s" stroke-width="1.35" stroke-linejoin="round"/>' % (rim_pts, CREAM))
-    elems.append('<polygon points="%s" fill="none" stroke="#ffffff" stroke-width="0.48" stroke-opacity="0.72" stroke-linejoin="round"/>' % rim_pts)
-
-    for v in outer_verts:
-        col_main, col_hi = LANG_PALETTE.get(v["axis"], (CREAM, IVORY))
-        elems.append('<circle cx="%s" cy="%s" r="5.8" fill="%s" fill-opacity="0.18"/>' % (num(v["vx"], 1), num(v["vy"], 1), col_main))
-        elems.append('<path d="%s" fill="%s" stroke="#ffffff" stroke-width="0.62"/>' % (star_path(v["vx"], v["vy"], 5.6, 2.0, 4), col_hi))
-
-    elems.append('<circle cx="%s" cy="%s" r="9.2" fill="%s" fill-opacity="0.22"/>' % (num(zenith_x, 1), num(zenith_y, 1), CADMIUM))
-    elems.append('<path d="%s" fill="%s" stroke="#ffffff" stroke-width="0.7"/>' % (star_path(zenith_x, zenith_y, 7.2, 2.4, 8), IVORY_WARM))
-
-    for i, axis in enumerate(axes):
-        ux, uy = crown_anchors[i]
-        bx, by = base_anchors[i]
-        mx = ux * 0.56 + bx * 0.44
-        my = uy * 0.56 + by * 0.44
-        col_main, _ = LANG_PALETTE.get(axis, (CREAM, IVORY))
-        pct = pct_map.get(axis, 0)
-        pct_str = "%d%%" % pct if pct > 0 else "<1%"
-
-        if i == 0:
-            lx, ly, anchor = mx, uy - 14.0, "middle"
-        elif i in (1, 2):
-            lx = max(mx + 12.0, cx + 106.0)
-            ly = my + (-8.0 if i == 1 else 14.0)
-            anchor = "start"
-        elif i == 3:
-            lx, ly, anchor = bx, by + 20.0, "middle"
-        else:
-            lx = min(mx - 12.0, cx - 106.0)
-            ly = my + (14.0 if i == 4 else -8.0)
-            anchor = "end"
-
-        elems.append(
-            raw_text(
-                lx,
-                ly,
-                '<tspan fill="%s" font-weight="700">%s</tspan><tspan fill="%s" font-weight="600">&#160;%s</tspan>'
-                % (col_main, esc(axis), INK_PRIMARY if pct >= 5 else INK_SECOND, esc(pct_str)),
-                INK_PRIMARY,
-                11.0,
-                anchor,
-                "600",
-            )
-        )
-
-    return elems
-
-
 def load_portrait_hd():
     path = os.path.join(ASSETS, "portrait_hd.json")
     if not os.path.exists(path):
@@ -745,13 +552,23 @@ def load_portrait_hd():
         return json.load(handle)
 
 
-def core_stage_svg(portrait_hd, langs, lang_repos, lang_stars, chars, commits, stars, total_contribs, events):
+def format_byte_count(value):
+    """Display code bytes/storage using clearly labeled decimal SI units."""
+    for unit, scale in (("GB", 10**9), ("MB", 10**6), ("kB", 10**3)):
+        if value >= scale:
+            precision = 2 if unit == "GB" else 1
+            return f"{value / scale:,.{precision}f} {unit}"
+    return f"{value:,d} B"
+
+
+def core_stage_svg(portrait_hd, langs, lang_repos, lang_stars, chars, commits, stars, total_contribs, events,
+                   public_kib=None, *, source_date=None, catalog_date=None, public_names=()):
     width, height = 1200, 564
     clip_defs, frame_nodes = nocturne_card(width, height, "core", radius=16)
     eco_in_defs, eco_top_defs, eco_stage = _ecosystem_bundle("core", "core", width, height)
 
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 564" width="1200" height="564" role="img" aria-label="BroAmStuck 4K Calligraphic Portrait, Stack Architecture and GitHub Activity">',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 564" width="1200" height="564" role="img" aria-describedby="loggia-description" aria-label="BroAmStuck 4K Calligraphic Portrait, Stack Architecture and GitHub Activity">',
         REDUCED_MOTION_STYLE,
         "<defs>",
     ]
@@ -762,11 +579,6 @@ def core_stage_svg(portrait_hd, langs, lang_repos, lang_stars, chars, commits, s
     parts.extend(
         [
             '<clipPath id="core-left-clip"><rect x="1" y="1" width="483" height="562"/></clipPath>',
-            '<radialGradient id="core-crystal-glow" cx="0.50" cy="0.46" r="0.52">',
-            '<stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>',
-            '<stop offset="54%" stop-color="#1d447f" stop-opacity="0.09"/>',
-            '<stop offset="100%" stop-color="#040916" stop-opacity="0"/>',
-            "</radialGradient>",
             "</defs>",
         ]
     )
@@ -871,50 +683,14 @@ def core_stage_svg(portrait_hd, langs, lang_repos, lang_stars, chars, commits, s
     parts.append('<rect x="168" y="473" width="156" height="54" rx="10" fill="#050b18" fill-opacity="0.92" stroke="%s" stroke-width="0.8"/>' % BORDER_WARM)
     parts.append(text(acx, 497, DISPLAY, INK_PRIMARY, 20.5, "middle", "700", ' letter-spacing="-0.2"', FONT_DISPLAY))
     parts.append(text(acx, 517, "@%s" % USERNAME, INK_MUTED, 11.0, "middle", "500"))
+    parts.append(gallery_rail())
     parts.extend(eco_stage)
 
     parts.append('<line x1="484" y1="32" x2="484" y2="532" stroke="%s" stroke-width="0.85"/>' % BORDER_SUBTLE)
 
-    parts.extend(render_stack_crystal(langs, lang_repos, lang_stars))
-
-    parts.append('<line x1="956" y1="44" x2="956" y2="332" stroke="%s" stroke-width="0.85"/>' % BORDER_SUBTLE)
-    metrics = [
-        (978, 86, compact(chars), "Source", CREAM, False),
-        (978, 158, "{:,}".format(commits), "Commits", INK_PRIMARY, False),
-        (978, 230, str(stars), "Stars", FIREFLY_GOLD, True),
-        (978, 302, "{:,}".format(total_contribs), "Total", EMERALD_SOFT, False),
-    ]
-    for mx, my, mval, mlbl, mcol, with_star in metrics:
-        parts.append(text(mx, my, mval, mcol, 26, "start", "700", ' letter-spacing="-0.5"'))
-        if with_star:
-            sx = mx + len(mval) * 16.5 + 12.0
-            parts.append('<path d="%s" fill="%s"/>' % (star_path(sx, my - 9.0, 6.8, 2.9), FIREFLY_GOLD))
-        parts.append(text(mx, my + 20, mlbl, INK_SECOND, 11.2, "start", "500", "", FONT_DISPLAY))
-
-    cx0, cy0, cw, ch = 510, 350, 662, 184
-    parts.append('<rect x="%d" y="%d" width="%d" height="%d" rx="12" fill="%s" stroke="%s" stroke-width="1.05"/>' % (cx0, cy0, cw, ch, BG_CONSOLE, BORDER_WARM))
-    parts.append(
-        raw_text(
-            cx0 + 20,
-            cy0 + 23,
-            '<tspan fill="%s">$</tspan><tspan fill="%s">&#160;gh&#160;activity</tspan>' % (EMERALD_SOFT, INK_MUTED),
-            INK_MUTED,
-            10.5,
-            "start",
-            "600",
-        )
-    )
-    parts.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="1"/>' % (cx0 + 14, cy0 + 35, cx0 + cw - 14, cy0 + 35, BORDER_SUBTLE))
-
-    rows_ev = events[:5] if events else [{"time": "--:--", "sha": "-------", "repo": USERNAME, "message": "awaiting public push event"}]
-    for i, ev in enumerate(rows_ev):
-        ry = cy0 + 58 + i * 25.5
-        repo_s = ev["repo"][:16]
-        msg_s = truncate_clean(ev["message"], 42)
-        parts.append(text(cx0 + 20, ry, ev["time"], INK_MUTED, 10.6, "start", "500"))
-        parts.append(text(cx0 + 70, ry, ev["sha"], CREAM, 10.6, "start", "600"))
-        parts.append(text(cx0 + 138, ry, repo_s, SKY_SOFT, 10.6, "start", "600"))
-        parts.append(text(cx0 + 278, ry, msg_s, INK_PRIMARY if i == 0 else INK_SECOND, 10.6, "start", "500" if i == 0 else "400"))
+    estimate = format_byte_count(public_kib * 1024) if public_kib is not None else "—"
+    parts.extend(loggia(langs, lang_repos, lang_stars, chars, format_byte_count(chars), estimate,
+                        commits, stars, total_contribs, events, public_names, source_date, catalog_date))
 
     parts.append("</g>")
     parts.append("</svg>")
@@ -1060,6 +836,7 @@ def build_telemetry_payload(data, streaks):
     ]
 
     return {
+        "sourceDate": data.get("source_date") or "",
         "updatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "username": USERNAME,
         "display": DISPLAY,
@@ -1101,7 +878,13 @@ def main():
     if not data["days"] and not data["total"] and not data["repos"]:
         raise SystemExit("error: GitHub API returned no profile data, assets left untouched")
     streaks = compute_streaks(data["days"], data["weeks"])
-    refresh_safely(data.get("catalog"))
+    catalog = data.get("catalog")
+    refresh_safely(catalog)
+    try:
+        public_day = datetime.datetime.now(datetime.timezone.utc).date()
+        public_kib = snapshot(catalog, public_day)["kib"]
+    except (KeyError, TypeError, AttributeError, ValueError):
+        public_kib = None
 
     write("01-starry-matrix.svg", starry_matrix_svg(data["days"], data["total"], streaks))
     write(
@@ -1116,6 +899,10 @@ def main():
             data["stars"],
             data["total"],
             data["events"],
+            public_kib=public_kib,
+            source_date=data.get("source_date"),
+            catalog_date=public_day.isoformat() if public_kib is not None else None,
+            public_names=[row["name"] for row in catalog["nodes"]] if public_kib is not None else (),
         ),
     )
     write("03-vangogh-nocturne.svg", vangogh_nocturne_svg())
@@ -1123,6 +910,9 @@ def main():
         write(card_name, card_svg)
 
     telemetry = build_telemetry_payload(data, streaks)
+    if public_kib is not None:
+        telemetry["publicDisk"] = {"kib": public_kib, "date": public_day.isoformat()}
+        telemetry["logDate"] = public_day.isoformat()
     write("telemetry.json", json.dumps(telemetry, indent=2))
     sync_docs_assets()
 

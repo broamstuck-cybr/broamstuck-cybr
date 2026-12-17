@@ -1049,12 +1049,12 @@ export class Forum3DStage {
     const y2 = vy * cpitch - z1 * spitch;
     const z2 = vy * spitch + z1 * cpitch;
 
-    const fov = Math.min(this.w, this.h * 1.72) * 1.16 * this.zoom;
+    const fov = Math.min(this.w * 0.98, this.h * 1.46) * 1.06 * this.zoom;
     const camDist = 204;
     const scale = fov / Math.max(60, camDist - z2);
     return {
       sx: this.w * 0.5 + x1 * scale,
-      sy: this.h * 0.58 - y2 * scale,
+      sy: this.h * 0.51 - y2 * scale,
       z: z2
     };
   }

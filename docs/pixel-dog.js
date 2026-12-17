@@ -1711,7 +1711,7 @@ export class StarlightPixelDog {
       }
     }
     const textEls = document.querySelectorAll(
-      ".portrait-identity, .board-head, .radar-top, .metrics-stack, .console-bar, .forum-content"
+      ".portrait-identity, .board-head, .core-right, .forum-content"
     );
     textEls.forEach((el) => {
       const r = el.getBoundingClientRect();

@@ -12,6 +12,8 @@ except ImportError:
 
 
 # WHY: Ordered dark-outline -> deep-shadow -> midtone -> highlight -> eye-detail -> specular for lossless underfill merging.
+from cartoon_companions import cartoon_actor, cartoon_css, cartoon_defs, cartoon_phase
+
 ECO_PALETTE = {
     "O": "#271306",
     "k": "#334155",
@@ -1726,7 +1728,7 @@ def _build_css(prefix):
 
 
 def render_ecosystem_defs(prefix, scene_kind="nocturne"):
-    _ = _norm_scene(scene_kind)
+    scene = _norm_scene(scene_kind)
     p = prefix
     defs = [
         '<radialGradient id="%s-eco-ltn-cone" cx="0.5" cy="0.18" r="0.82">' % p,
@@ -1751,21 +1753,8 @@ def render_ecosystem_defs(prefix, scene_kind="nocturne"):
         "</radialGradient>",
     ]
 
-    for s_idx, sp_name in enumerate(ANIMAL_SPECIES):
-        sp = ANIMAL_CATALOG[sp_name]
-        joints = sp["joints"]
-        for pk in PART_KEYS:
-            jx, jy = joints[pk]
-            ox, oy, grid = sp["parts"][pk]
-            defs.append(
-                '<g id="%s-%d%s">%s</g>'
-                % (p, s_idx, PART_SHORT[pk], _merge_grid_paths(grid, ox + jx, oy + jy))
-            )
-        rx, ry = sp["shadow"]
-        full_uses = ['<ellipse class="%s-s" cy="-1.2" rx="%s" ry="%s"/>' % (p, num(rx, 1), num(ry, 1))]
-        for pk in PART_KEYS:
-            full_uses.append('<use href="#%s-%d%s"/>' % (p, s_idx, PART_SHORT[pk]))
-        defs.append('<g id="%s-s%d-full">%s</g>' % (p, s_idx, "".join(full_uses)))
+    used_species = {species for species, _, _ in _scene_menagerie_cast(scene)}
+    defs.extend(cartoon_defs(p, ANIMAL_SPECIES, used_species))
 
     for p_idx, pr_name in enumerate(PROP_NAMES):
         pr = PROP_CATALOG[pr_name]
@@ -1782,7 +1771,7 @@ def render_ecosystem_defs(prefix, scene_kind="nocturne"):
     defs.append('<g id="%s-ff0"><circle r="5.4" fill="url(#%s-eco-ff-gold)"/><rect x="-1" y="-1" width="2" height="2" fill="#fef9c3"/></g>' % (p, p))
     defs.append('<g id="%s-ff1"><circle r="5.2" fill="url(#%s-eco-ff-em)"/><rect x="-1" y="-1" width="2" height="2" fill="#d1fae5"/></g>' % (p, p))
 
-    return "%s<defs>%s</defs>" % (_build_css(p), "".join(defs))
+    return "%s<style>%s</style><defs>%s</defs>" % (_build_css(p), cartoon_css(p), "".join(defs))
 
 
 def _firefly_zones(scene):
@@ -1905,15 +1894,15 @@ def _scene_props_layout(scene):
         ]
     if scene == "core":
         return [
-            ("cypress_alcove", 506, 342.0, 1.10, None),
-            ("iron_lantern", 538, 341.0, 1.12, None),
-            ("sunflower_cluster", 568, 342.0, 1.12, (0.26, 0.38)),
-            ("straw_nest", 598, 343.0, 1.10, None),
-            ("glow_mushroom_blue", 826, 342.0, 1.08, None),
-            ("crystal_geode", 856, 342.0, 1.08, None),
-            ("amanita_mushroom", 886, 343.0, 1.08, None),
-            ("hollow_oak_log", 918, 343.0, 1.06, None),
-            ("acorn_stash", 948, 342.0, 1.08, (0.30, 0.44)),
+            ("cypress_alcove", 506, 369.0, 1.10, None),
+            ("iron_lantern", 538, 369.0, 1.12, None),
+            ("sunflower_cluster", 568, 369.0, 1.12, (0.26, 0.38)),
+            ("straw_nest", 598, 369.0, 1.10, None),
+            ("glow_mushroom_blue", 826, 369.0, 1.08, None),
+            ("crystal_geode", 856, 369.0, 1.08, None),
+            ("amanita_mushroom", 886, 369.0, 1.08, None),
+            ("hollow_oak_log", 918, 369.0, 1.06, None),
+            ("acorn_stash", 948, 369.0, 1.08, (0.30, 0.44)),
             ("mossy_stone", 974, 368.0, 1.06, None),
             ("firefly_jar", 1016, 368.0, 1.08, None),
             ("wood_signpost", 1060, 369.0, 1.04, None),
@@ -2144,22 +2133,23 @@ def _scene_menagerie_cast(scene):
             )),
         ]
     if scene == "core":
+        # Reserve the loggia rail between the chart and push log for companions.
         return [
             ("shiba_dog", 1.70, _loop_8(
                 "S",
-                [(392, 538), (546, 332), (528, 126), (424, 458)],
+                [(392, 538), (520, 373), (546, 370), (423, 458)],
                 [("stargaze_meteor", 1, "sparkle"), ("belly_roll", 1, "heart"), ("stretch_bow", -1, None), ("tail_wag_happy", -1, None)],
                 [("trot", None), ("gallop", None), ("trot", None), ("walk", None)],
             )),
             ("red_fox", 1.66, _loop_8(
                 "T",
-                [(882, 364), (1128, 368), (1084, 492), (1134, 366)],
+                [(587, 368), (609, 374), (598, 365), (583, 371)],
                 [("crouch_stalk", 1, None), ("sniff_ground", 1, None), ("sleep_curl_breathe", -1, "zzz"), ("shake_fur", -1, None)],
                 [("pounce_play", "sparkle"), ("trot", None), ("boop_firefly", None), ("gallop", None)],
             )),
             ("calico_cat", 1.68, _loop_8(
                 "S",
-                [(538, 118), (562, 326), (878, 334), (862, 312)],
+                [(662, 368), (686, 374), (673, 368), (651, 367)],
                 [("groom_paw", 1, None), ("sun_bask", 1, "heart"), ("scratch_ear", -1, None), ("yawn", -1, None)],
                 [("walk", None), ("trot", None), ("walk", None), ("trot", None)],
             )),
@@ -2171,13 +2161,13 @@ def _scene_menagerie_cast(scene):
             )),
             ("red_squirrel", 1.66, _loop_8(
                 "S",
-                [(524, 298), (558, 98), (886, 94), (534, 118)],
+                [(734, 374), (759, 368), (721, 373), (746, 365)],
                 [("tail_wag_happy", 1, None), ("happy_spin", 1, "note"), ("graze_nibble", 1, None), ("shake_fur", -1, None)],
                 [("hop", None), ("gallop", None), ("hop", None), ("binky_leap", None)],
             )),
             ("tawny_owl", 1.72, _loop_8(
                 "T",
-                [(518, 88), (886, 86), (928, 122), (862, 92)],
+                [(821, 370), (804, 367), (794, 370), (826, 375)],
                 [("perch_sway", 1, "sparkle"), ("stargaze_meteor", 1, None), ("sleep_curl_breathe", -1, "zzz"), ("yawn", -1, None)],
                 [("gallop", None), ("gallop", None), ("chase_butterfly", None), ("gallop", None)],
             )),
@@ -2189,25 +2179,25 @@ def _scene_menagerie_cast(scene):
             )),
             ("hedgehog", 1.66, _loop_8(
                 "T",
-                [(1058, 434), (1148, 516), (1064, 522), (1142, 424)],
+                [(906, 373), (874, 369), (860, 374), (889, 368)],
                 [("sniff_ground", 1, None), ("belly_roll", -1, None), ("scratch_ear", 1, None), ("sleep_curl_breathe", -1, "zzz")],
                 [("walk", None), ("walk", None), ("trot", None), ("walk", None)],
             )),
             ("spotted_deer", 1.72, _loop_8(
                 "S",
-                [(864, 324), (926, 366), (1136, 368), (938, 366)],
+                [(946, 373), (971, 371), (938, 367), (946, 372)],
                 [("stargaze_meteor", 1, None), ("drink_ripple", 1, None), ("stretch_bow", -1, None), ("ear_perk_alert", -1, None)],
                 [("gallop", "sparkle"), ("trot", None), ("trot", None), ("gallop", None)],
             )),
             ("tree_frog", 1.66, _loop_8(
                 "T",
-                [(1126, 228), (1154, 368), (1068, 486), (1134, 332)],
+                [(1046, 374), (1069, 367), (1059, 372), (1039, 366)],
                 [("sun_bask", 1, None), ("yawn", -1, None), ("crouch_stalk", -1, None), ("perch_sway", 1, "note")],
                 [("hop", "note"), ("boop_firefly", None), ("hop", None), ("pounce_play", None)],
             )),
             ("azure_bluebird", 1.68, _loop_8(
                 "S",
-                [(1134, 96), (1152, 244), (1126, 366), (1146, 178)],
+                [(1157, 373), (1116, 364), (1152, 367), (1132, 364)],
                 [("perch_sway", -1, None), ("happy_spin", -1, "note"), ("groom_paw", -1, None), ("sleep_curl_breathe", 1, "zzz")],
                 [("chase_butterfly", "note"), ("gallop", None), ("gallop", None), ("chase_butterfly", None)],
             )),
@@ -2349,60 +2339,38 @@ def _scene_menagerie_cast(scene):
 def _render_single_animal(prefix, actor_idx, species, scale, segments):
     p = prefix
     s_idx = ANIMAL_SPECIES.index(species)
-    rx, ry = ANIMAL_CATALOG[species]["shadow"]
-
     pos_kt = ";".join(num(s[0], 3) for s in segments)
     pos_vals = ";".join("%s %s" % (num(s[1], 1), num(s[2], 1)) for s in segments)
     active = segments[:-1]
+    if p == "core":
+        scale = min(scale, 1.72)  # Leave the data inscriptions readable.
+    elif p.startswith("ff"):
+        scale *= .88  # Let the F-Forum architecture stay in the foreground.
     sc_s = num(scale, 2)
-
-    shadow_el = '<ellipse class="%s-s" cy="-1.2" rx="%s" ry="%s"/>' % (p, num(rx, 1), num(ry, 1))
-    rig_parts = ['<use class="%s-%s" href="#%s-%d%s"/>' % (p, PART_SHORT[pk], p, s_idx, PART_SHORT[pk]) for pk in PART_KEYS]
-    rig_inner = '<g class="%s-r">%s</g>' % (p, "".join(rig_parts))
-
-    q_tag = "t" if len(segments) > 1 and abs(segments[1][0] - 0.13) < 0.005 else "s"
-    used_anims = [s[3] for s in active]
+    q_tag = "t" if len(active) > 1 and abs(active[1][0] - 0.13) < 0.005 else "s"
+    frame_uses = cartoon_actor(p, s_idx)
     slots_svg = []
-    for ph_i, s in enumerate(active):
-        anim_name = s[3]
-        a_idx = ANIMATION_NAMES.index(anim_name)
-        q_cls = "%s-q%s%d" % (p, q_tag, ph_i)
-        flip_attr = "" if s[4] >= 0 else ' transform="scale(-1 1)"'
-        slots_svg.append(
-            '<g class="%s %s-a%d" data-anim="%s"%s>%s%s</g>'
-            % (q_cls, p, a_idx, anim_name, flip_attr, shadow_el, rig_inner)
-        )
-
     emotes_svg = []
-    for ph_i, s in enumerate(active):
-        if s[5]:
-            q_cls = "%s-q%s%d" % (p, q_tag, ph_i)
-            emotes_svg.append('<use class="%s" href="#%s-em-%s"/>' % (q_cls, p, s[5]))
+    for ph_i, seg in enumerate(active):
+        q_cls = "%s-q%s%d" % (p, q_tag, ph_i)
+        flip_attr = "" if seg[4] >= 0 else ' transform="scale(-1 1)"'
+        slots_svg.append('<g class="%s" data-anim="%s"%s>%s</g>'
+                         % (q_cls, seg[3], flip_attr, frame_uses))
+        if seg[5]:
+            emotes_svg.append('<use class="%s" href="#%s-em-%s"/>' % (q_cls, p, seg[5]))
 
     live_node = (
-        '<g id="%s-eco-act-%d" class="%s-sp%d" data-species="%s" data-anims="%s" transform="translate(%s %s)">'
+        '<g id="%s-eco-act-%d" class="%s-sp%d" data-species="%s" data-anims="%s" '
+        'style="--pet-delay:%ss" transform="translate(%s %s)">'
         '<animateTransform attributeName="transform" type="translate" values="%s" keyTimes="%s" dur="60s" repeatCount="indefinite"/>'
         '<g transform="scale(%s)">%s%s</g></g>'
-        % (
-            p,
-            actor_idx,
-            p,
-            s_idx,
-            species,
-            ",".join(used_anims),
-            num(segments[0][1], 1),
-            num(segments[0][2], 1),
-            pos_vals,
-            pos_kt,
-            sc_s,
-            "".join(slots_svg),
-            "".join(emotes_svg),
-        )
+        % (p, actor_idx, p, s_idx, species, ",".join(seg[3] for seg in active),
+           num(cartoon_phase(p, actor_idx), 2), num(segments[0][1], 1), num(segments[0][2], 1),
+           pos_vals, pos_kt, sc_s, "".join(slots_svg), "".join(emotes_svg))
     )
-
     calm_seg = active[len(active) // 2]
     calm_tr = ("scale(%s)" % sc_s) if calm_seg[4] >= 0 else ("scale(-%s %s)" % (sc_s, sc_s))
-    calm_node = '<use href="#%s-s%d-full" transform="translate(%s %s) %s"/>' % (
+    calm_node = '<use href="#%s-cartoon-%d-0" transform="translate(%s %s) %s"/>' % (
         p, s_idx, num(calm_seg[1], 1), num(calm_seg[2], 1), calm_tr
     )
     return live_node, calm_node

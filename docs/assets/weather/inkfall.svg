@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1168 236" width="1168" height="236" overflow="hidden"><title>Inkfall</title><desc>Amethyst cascades spill from islands in the air.</desc><defs>
+<linearGradient id="mat-wx-wash" x1="0" y1="0" x2="0" y2="1">
+ <stop stop-color="#121232" stop-opacity=".55"/><stop offset=".52" stop-color="#423471" stop-opacity=".30"/>
+ <stop offset=".83" stop-color="#121232" stop-opacity=".42"/><stop offset="1" stop-color="#121232" stop-opacity=".12"/>
+</linearGradient>
+<radialGradient id="mat-wx-bloom">
+ <stop stop-color="#f8eaff"/><stop offset=".16" stop-color="#c093ff" stop-opacity=".87"/>
+ <stop offset=".48" stop-color="#c093ff" stop-opacity=".34"/><stop offset="1" stop-color="#c093ff" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="mat-wx-trail">
+ <stop stop-color="#bf92ff" stop-opacity=".02"/><stop offset=".65" stop-color="#bf92ff"/><stop offset="1" stop-color="#fffee9"/>
+</linearGradient>
+<linearGradient id="mat-wx-silk" x1="0" y1="0" x2=".09" y2="1">
+ <stop stop-color="#c093ff" stop-opacity="0"/><stop offset=".65" stop-color="#c093ff" stop-opacity=".52"/>
+ <stop offset="1" stop-color="#f8eaff" stop-opacity=".85"/>
+</linearGradient>
+<pattern id="mat-wx-hatch" width="54" height="17" patternUnits="userSpaceOnUse" patternTransform="skewX(-12)">
+ <text font-family="monospace" font-size="8.5" fill="#c093ff" opacity=".44"><tspan x="0" y="7">/|::  =- .</tspan><tspan x="0" y="15">. ' //.:,</tspan></text>
+</pattern>
+<g id="mat-wx-pine">
+ <path fill="#121232" d="M-2 0V-17l-13 4 7-10-6 1 7-8-4 1 6-11-3 1 6-13-2 1 4-13 6 19-3-1 6 13-4-1 9 12-6-1 8 11-14-4V0Z"/>
+ <path fill="#423471" d="M1-53l4 10-4-1 7 12-5-2 5 9-7-6 2 9-5-6 3-4-3-5 3 1Z"/>
+</g>
+<g id="mat-wx-star">
+ <path fill="#f8eaff" d="M0-12C1-3 2-2 9 0 2 1 1 2 0 13-1 2-2 1-9 0-2-2-1-3 0-12"/>
+</g>
+</defs><path fill="url(#mat-wx-wash)" d="M0 0H1168V236H0Z"/><g class="mat-wx-lit"><ellipse cx="876" cy="99" rx="338" ry="152" fill="url(#mat-wx-bloom)" opacity="0.81"/><defs><g id="mat-wx-isle"><path d="M-97 2L-65-5l91 1 70 6-25 11-9 27-32-8-18 34-20-9-8 14-29-41-18 9Z" fill="#121232" opacity="1"/><path d="M-97 2L-65-5l91 1 70 6-25 11-9 27-32-8-18 34-20-9-8 14-29-41-18 9Z" fill="url(#mat-wx-hatch)" opacity="0.61"/><path d="M-66-4L10-6 68-2M-40 17l29 30 20-2 14-19" stroke="#c093ff" stroke-width="1.5" opacity="1" fill="none"/><use href="#mat-wx-pine" transform="translate(-55 6) rotate(0) scale(0.37)"/><use href="#mat-wx-pine" transform="translate(-38 9) rotate(0) scale(0.65)"/><use href="#mat-wx-pine" transform="translate(-21 2) rotate(0) scale(0.8)"/><use href="#mat-wx-pine" transform="translate(-4 7) rotate(0) scale(0.9)"/><use href="#mat-wx-pine" transform="translate(13 4) rotate(0) scale(0.48)"/><use href="#mat-wx-pine" transform="translate(30 2) rotate(0) scale(0.48)"/><path d="M-20 0Q-34 65-15 159L-6 170Q-2 52 10 0 M16 0Q7 68 11 125l11-126Z" fill="#c093ff" opacity="0.68"/><text x="4 2 -16 2 -5 -20 -10 -14 -9 -19 9 -17 -9 11 14 12 -11 -10 4 -15 -7 2 3 -4 -3 1 3 -14 -8 -5 -20 4 1 14 -1 -16" y="4 8 12 16 20 24 28 32 36 40 44 48 52 56 60 64 68 72 76 80 84 88 92 96 100 104 108 112 116 120 124 128 132 136 140 144" fill="#f8eaff" opacity="0.8" font-family="monospace" font-size="12" font-weight="700">''.||:::.|:.|'::.':..:|||.'...:.':'.</text></g></defs><use href="#mat-wx-isle" transform="translate(229 109) rotate(0) scale(0.66)"/><use href="#mat-wx-isle" transform="translate(394 147) rotate(0) scale(0.32)"/><use href="#mat-wx-isle" transform="translate(841 80) rotate(0) scale(1.24)"/><use href="#mat-wx-isle" transform="translate(1048 121) rotate(0) scale(0.47)"/></g><g class="mat-wx-wind"><path d="M636 141c36 36 322 22 366-17s-60-51-165-50M642 175q145 48 416-33M104 129q60 22 223-3" stroke="#f8eaff" stroke-width="1.3" opacity="0.8" fill="none"/></g><g transform="translate(571 95) rotate(162) scale(0.77)"><g class="mat-wx-comet"><path d="M0 0 Q-70 -11 -265 -3 Q-95 -4 -30 1 L-195 9 Q-83 10 0 3 M-48 -10 L-103 -13 L-73 -10" fill="url(#mat-wx-trail)" opacity="1"/><path d="M-179 0Q-114 0 0 1" stroke="#fbecff" stroke-width="1.3" opacity="1" fill="none"/><path d="M-139 -4L-19 -2 M-153 5L-31 4" stroke="#bf92ff" stroke-width="2" opacity="0.53" fill="none"/><text x="-55 -104 -172 -89 -22" y="-8 13 7 -10 12" fill="#fbecff" opacity="0.8" font-family="monospace" font-size="10" font-weight="700">':.+.</text><path d="M-12 1Q0-8 8 0 2 8-12 1" fill="#bf92ff" opacity="1"/><use href="#mat-wx-star" transform="translate(0 0) rotate(-162) scale(1.6)"/><path d="M-25 1L19 1" stroke="#fbecff" stroke-width="1.4" opacity="1" fill="none"/></g></g><path d="M0 167Q85 211 306 180T648 208 1168 148v88H0Z" fill="url(#mat-wx-silk)" opacity="0.33"/></svg>
