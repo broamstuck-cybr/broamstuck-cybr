@@ -3,9 +3,11 @@ import datetime
 import json
 import math
 import os
+import re
 import shutil
 import urllib.request
 
+from atlas import CATALOG_QUERY, refresh_safely, snapshot
 from build_portrait import render_portrait_svg
 from cards import render_flagship_cards
 from pixel_dog_svg import (
@@ -64,8 +66,8 @@ except ImportError:
 USERNAME = os.environ.get("GH_PROFILE_USERNAME", "broamstuck-cybr")
 DISPLAY = os.environ.get("GH_PROFILE_DISPLAY", "BroAmStuck")
 TOKEN = os.environ.get("GITHUB_TOKEN", "") or os.environ.get("GH_TOKEN", "")
-API = (os.environ.get("GITHUB_API_URL", "") or "https://api.github.com").rstrip("/")
-GQL = (os.environ.get("GITHUB_GRAPHQL_URL", "") or "https://api.github.com/graphql").rstrip("/")
+API = "https://api.github.com"
+GQL = API + "/graphql"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ASSETS = os.path.join(ROOT, "assets")
@@ -141,55 +143,35 @@ def truncate_clean(body, max_len):
     return cut.rstrip(" ,;:-/.") + "…"
 
 
-def collect_events(limit=8):
-    commits = []
-    seen = set()
+def collect_events(catalog, limit=8):
+    """Only project public pushes from the verified inventory. No raw commit subjects."""
+    try:
+        snapshot(catalog, datetime.datetime.now(datetime.timezone.utc).date())
+    except (KeyError, TypeError, AttributeError, ValueError):
+        return []
+    allowed = {row["owner"]["login"] + "/" + row["name"] for row in catalog["nodes"]}
     events = request_json("%s/users/%s/events/public?per_page=100" % (API, USERNAME))
-    if isinstance(events, list):
-        for event in events:
-            if event.get("type") != "PushEvent":
-                continue
-            for commit in reversed((event.get("payload") or {}).get("commits") or []):
-                sha = (commit.get("sha") or "")[:7]
-                if not sha or sha in seen:
-                    continue
-                seen.add(sha)
-                repo_s = repo_label((event.get("repo") or {}).get("name"))
-                commits.append(
-                    {
-                        "sha": sha,
-                        "repo": repo_s,
-                        "message": (commit.get("message") or "").split("\n")[0].strip(),
-                        "time": clock(event.get("created_at")),
-                        "url": "https://github.com/%s/%s/commit/%s" % (USERNAME, repo_s, commit.get("sha") or sha),
-                    }
-                )
-                if len(commits) >= limit:
-                    return commits
-    if len(commits) < limit:
-        search = request_json(
-            "%s/search/commits?q=author:%s&sort=committer-date&order=desc&per_page=%d"
-            % (API, USERNAME, limit * 3)
-        )
-        for item in ((search or {}).get("items") or []):
-            sha = (item.get("sha") or "")[:7]
-            if not sha or sha in seen:
+    seen, rows = set(), []
+    for event in events if isinstance(events, list) else []:
+        if event.get("type") != "PushEvent" or event.get("public") is not True:
+            continue
+        name = (event.get("repo") or {}).get("name")
+        if name not in allowed:
+            continue
+        payload = event.get("payload") or {}
+        commits = payload.get("commits") or [{"sha": payload.get("head")}]
+        for commit in reversed(commits):
+            sha = commit.get("sha") or ""
+            if not re.fullmatch(r"[0-9a-f]{40}", sha) or sha == "0" * 40 or sha in seen:
                 continue
             seen.add(sha)
-            detail = item.get("commit") or {}
-            repo_s = repo_label((item.get("repository") or {}).get("full_name"))
-            commits.append(
-                {
-                    "sha": sha,
-                    "repo": repo_s,
-                    "message": (detail.get("message") or "").split("\n")[0].strip(),
-                    "time": clock((detail.get("committer") or {}).get("date")),
-                    "url": item.get("html_url") or ("https://github.com/%s/%s" % (USERNAME, repo_s)),
-                }
-            )
-            if len(commits) >= limit:
-                break
-    return commits[:limit]
+            stamp = clock(event.get("created_at"))
+            rows.append({"sha": sha[:7], "repo": repo_label(name), "message": "Public push",
+                         "time": stamp if re.fullmatch(r"[0-9]{2}:[0-9]{2}", stamp) else "--:--",
+                         "url": "https://github.com/%s/commit/%s" % (name, sha)})
+            if len(rows) >= limit:
+                return rows
+    return rows
 
 
 def load_cached_telemetry():
@@ -220,6 +202,7 @@ def collect():
             "query($login:String!){user(login:$login){"
             "contributionsCollection{totalCommitContributions "
             "contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}"
+            + CATALOG_QUERY +
             "repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount "
             "nodes{name description homepageUrl stargazerCount diskUsage primaryLanguage{name} "
             "languages(first:20,orderBy:{field:SIZE,direction:DESC})"
@@ -228,6 +211,8 @@ def collect():
         result = request_json(GQL, {"query": query, "variables": {"login": USERNAME}})
         if result and result.get("data") and result["data"].get("user"):
             user = result["data"]["user"]
+            if not result.get("errors"):
+                data["catalog"] = user.get("catalog")
             collection = user.get("contributionsCollection") or {}
             calendar = collection.get("contributionCalendar") or {}
             data["total"] = int(calendar.get("totalContributions") or 0)
@@ -296,11 +281,8 @@ def collect():
                         "lang": f.get("lang") or "TypeScript",
                         "stars": int(f.get("stars") or 1),
                     }
-            data["events"] = cached.get("events") or []
 
-    fresh_events = collect_events()
-    if fresh_events:
-        data["events"] = fresh_events
+    data["events"] = collect_events(data.get("catalog"))
     return data
 
 
@@ -1119,6 +1101,7 @@ def main():
     if not data["days"] and not data["total"] and not data["repos"]:
         raise SystemExit("error: GitHub API returned no profile data, assets left untouched")
     streaks = compute_streaks(data["days"], data["weeks"])
+    refresh_safely(data.get("catalog"))
 
     write("01-starry-matrix.svg", starry_matrix_svg(data["days"], data["total"], streaks))
     write(

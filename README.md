@@ -1,23 +1,31 @@
-<div align="center">
-
-<a href="https://broamstuck-cybr.github.io/broamstuck-cybr/">
-  <img src="assets/01-starry-matrix.svg" alt="52-Week Contribution Constellation under Van Gogh Starry Night" width="100%" />
-</a>
-
-<a href="https://broamstuck-cybr.github.io/broamstuck-cybr/">
-  <img src="assets/02-core-stage.svg" alt="BroAmStuck 4K Calligraphic Portrait, Stack Architecture and GitHub Activity" width="100%" />
-</a>
-
 <p align="center">
-  <a href="https://fforum3.vercel.app"><img src="assets/card-fforum-v3.svg" alt="F-Forum v3 — 7,750 UI/3D specimens, live studio and chat" width="32.4%" /></a>&nbsp;<a href="https://github.com/broamstuck-cybr/F-Forum_v2"><img src="assets/card-fforum-v2.svg" alt="F-Forum v2 — Twin-pylon catenary suspension viaduct" width="32.4%" /></a>&nbsp;<a href="https://f-forum.vercel.app"><img src="assets/card-fforum-v1.svg" alt="F-Forum v1 — Campus Q&amp;A, math codex, clubs and live chat" width="32.4%" /></a>
+  <a href="https://broamstuck-cybr.github.io/broamstuck-cybr/">
+    <picture>
+      <source media="(max-width: 560px)" srcset="assets/nocturne/harbour-pocket.svg">
+      <img src="assets/nocturne/harbour.svg" width="100%" alt="BroAmStuck · Web, games and interactive art. A harbour drawn in characters. Open the interactive observatory.">
+    </picture>
+  </a>
 </p>
 
-<a href="https://broamstuck-cybr.github.io/broamstuck-cybr/">
-  <img src="assets/03-vangogh-nocturne.svg" alt="4K Calligraphic Synthesis of Van Gogh Starry Night, Sunflowers Garden and Country Road in Provence Cypresses" width="100%" />
-</a>
-
 <p align="center">
-  <a href="https://broamstuck-cybr.github.io/broamstuck-cybr/"><strong>Interactive Observatory</strong></a>
+  <a href="https://broamstuck-cybr.github.io/broamstuck-cybr/"><strong>Interactive observatory</strong></a> · <a href="assets/01-starry-matrix.svg" title="52 weeks of contributions">Contributions</a>
 </p>
 
-</div>
+<p align="center">
+  <a href="https://fforum3.vercel.app"><img src="assets/nocturne/forum-v3.svg" width="32%" alt="F-Forum v3: visit the live studio and chat"></a>
+  <a href="https://github.com/broamstuck-cybr/F-Forum_v2"><img src="assets/nocturne/forum-v2.svg" width="32%" alt="F-Forum v2: explore the repository"></a>
+  <a href="https://f-forum.vercel.app"><img src="assets/nocturne/forum-v1.svg" width="32%" alt="F-Forum v1: visit the original campus forum"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/broamstuck-cybr?tab=repositories">
+    <picture>
+      <source media="(max-width: 560px)" srcset="assets/observatory/atlas-pocket.svg">
+      <img src="assets/observatory/atlas.svg" width="100%" alt="The public archive: repository count, total stars, estimated size including forks, and growth by creation month. Browse all repositories.">
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/broamstuck-cybr?tab=repositories"><strong>All repositories</strong></a> · <a href="scripts/letterpress.mjs">Art source</a> · <a href="scripts/atlas.py">Chart source</a>
+</p>

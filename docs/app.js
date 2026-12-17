@@ -957,38 +957,33 @@ async function initObservatory() {
     consoleState = "loading";
     renderConsole();
     try {
-      const rlRes = await fetch("https://api.github.com/rate_limit");
-      if (!rlRes.ok) throw new Error(`HTTP ${rlRes.status}`);
-      const rlData = await rlRes.json();
-      const remaining = rlData && rlData.resources && rlData.resources.core
-        ? Number(rlData.resources.core.remaining)
-        : 1;
-      if (remaining < 1) {
-        consoleState = "error";
-        renderConsole();
-        return;
-      }
-      const res = await fetch(`https://api.github.com/users/${telemetry.username}/events/public?per_page=30`);
+      // Keep the live view subject-free and limited to current public owner repos.
+      const owner = "broamstuck-cybr";
+      const base = `https://api.github.com/users/${owner}`;
+      const catalog = await fetch(`${base}/repos?type=owner&per_page=100`, { credentials: "omit" });
+      if (!catalog.ok) throw new Error(`HTTP ${catalog.status}`);
+      const allowed = new Set((await catalog.json())
+        .filter((row) => row.private === false && row.visibility === "public"
+          && row.owner?.login === owner && /^[\w.-]+$/.test(row.name))
+        .map((row) => `${owner}/${row.name}`));
+      const res = await fetch(`${base}/events/public?per_page=30`, { credentials: "omit" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const rawEvents = await res.json();
       const fresh = [];
       const seen = new Set();
       for (const ev of rawEvents) {
-        if (ev.type !== "PushEvent" || !ev.payload) continue;
-        const repoShort = ((ev.repo && ev.repo.name) || "").split("/").pop();
-        const commitsArr = Array.isArray(ev.payload.commits) && ev.payload.commits.length
-          ? [...ev.payload.commits].reverse()
-          : (ev.payload.head ? [{ sha: ev.payload.head, message: `push to ${(ev.payload.ref || "main").replace("refs/heads/", "")}` }] : []);
-        for (const c of commitsArr) {
-          const sha = (c.sha || "").slice(0, 7);
-          if (!sha || seen.has(sha)) continue;
+        if (ev.type !== "PushEvent" || ev.public !== true || !ev.payload || !allowed.has(ev.repo?.name)) continue;
+        const refs = Array.isArray(ev.payload.commits) && ev.payload.commits.length
+          ? [...ev.payload.commits].reverse() : [{ sha: ev.payload.head }];
+        for (const { sha } of refs) {
+          if (!/^[a-f0-9]{40}$/.test(sha) || /^0+$/.test(sha) || seen.has(sha)) continue;
           seen.add(sha);
           fresh.push({
-            sha,
-            repo: repoShort,
-            message: (c.message || "").split("\n")[0],
-            time: (ev.created_at || "").slice(11, 16) || "--:--",
-            url: `https://github.com/${telemetry.username}/${repoShort}/commit/${c.sha}`
+            sha: sha.slice(0, 7),
+            repo: ev.repo.name.split("/")[1],
+            message: "Public push",
+            time: ev.created_at?.match(/T(\d\d:\d\d)/)?.[1] || "--:--",
+            url: `https://github.com/${ev.repo.name}/commit/${sha}`
           });
         }
       }
