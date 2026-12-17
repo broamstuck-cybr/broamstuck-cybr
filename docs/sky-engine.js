@@ -381,6 +381,7 @@ export class LiquidStarrySky {
     this._bgFrameSkip = 0;
     this._sunflowerSprites = new Map();
     this._looping = false;
+    this._rafId = null;
 
     this.panFlow = this._initFlowParticles(72, 0.72);
     this.garFlow = this._initFlowParticles(60, 0.54);
@@ -400,8 +401,8 @@ export class LiquidStarrySky {
     this.garPlanesDay = null;
     this.bgBaked = null;
     this.bgBakedDay = null;
-    this._panVisible = true;
-    this._garVisible = true;
+    this._panVisible = isVisible(this.panCanvas);
+    this._garVisible = isVisible(this.garCanvas);
 
     this._resize();
     this._bindEvents();
@@ -804,9 +805,14 @@ export class LiquidStarrySky {
 
   _bindEvents() {
     let resizeTimer = 0;
+    let pendingResize = false;
     const scheduleResize = () => {
+      pendingResize = true;
       clearTimeout(resizeTimer);
+      if (document.hidden) return;
       resizeTimer = setTimeout(() => {
+        if (document.hidden || !pendingResize) return;
+        pendingResize = false;
         this._resize();
         this.renderFrame(0);
       }, 90);
@@ -816,14 +822,34 @@ export class LiquidStarrySky {
     this.mqReduced.addEventListener("change", (e) => {
       this.reducedMotion = e.matches;
       if (this.reducedMotion) {
+        this._stopLoop();
         this.activeMeteors.length = 0;
         this.meteorEmbers.length = 0;
+        this.bgWakeGlyphs.length = 0;
+        this.wakeGlyphs.length = 0;
+        this.garWakeGlyphs.length = 0;
         this.cycleTime = 4.0;
         this._bgDirty = true;
         this.renderFrame(0);
       } else {
         this._startLoop();
       }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        clearTimeout(resizeTimer);
+        this._stopLoop();
+        return;
+      }
+      this._panVisible = isVisible(this.panCanvas);
+      this._garVisible = isVisible(this.garCanvas);
+      if (pendingResize) {
+        pendingResize = false;
+        this._resize();
+      }
+      this.renderFrame(0);
+      this._startLoop();
     });
 
     if (typeof ResizeObserver === "function") {
@@ -836,32 +862,40 @@ export class LiquidStarrySky {
       ro.observe(document.body);
     }
 
+    const setPaneVisibility = (target, visible) => {
+      const pane = target === this.panCanvas ? "pan" : "gar";
+      const key = pane === "pan" ? "_panVisible" : "_garVisible";
+      const entered = visible && !this[key];
+      this[key] = visible;
+      if (entered && this.reducedMotion) this.renderFrame(0, pane);
+    };
+
     if (typeof IntersectionObserver === "function") {
       const io = new IntersectionObserver((entries) => {
-        for (let i = 0; i < entries.length; i++) {
-          const ent = entries[i];
-          if (ent.target === this.panCanvas) this._panVisible = ent.isIntersecting;
-          else if (ent.target === this.garCanvas) this._garVisible = ent.isIntersecting;
-        }
+        for (const entry of entries) setPaneVisibility(entry.target, entry.isIntersecting);
       }, { rootMargin: "90px 0px" });
       if (this.panCanvas) io.observe(this.panCanvas);
       if (this.garCanvas) io.observe(this.garCanvas);
+    } else {
+      const syncPaneVisibility = () => {
+        if (this.panCanvas) setPaneVisibility(this.panCanvas, isVisible(this.panCanvas));
+        if (this.garCanvas) setPaneVisibility(this.garCanvas, isVisible(this.garCanvas));
+      };
+      window.addEventListener("scroll", syncPaneVisibility, { passive: true });
+      window.addEventListener("resize", syncPaneVisibility);
     }
 
     window.addEventListener("pointermove", (ev) => {
+      if (this.reducedMotion || document.hidden) return;
       this.gaze.tx = ev.clientX / Math.max(1, window.innerWidth || 1440);
       this.gaze.ty = ev.clientY / Math.max(1, window.innerHeight || 900);
       const pageX = ev.pageX ?? ev.clientX;
       const pageY = ev.pageY ?? (ev.clientY + window.scrollY);
       this.injectImpulse(this.gaze.tx, this.gaze.ty, (ev.movementX || 0) * 0.30, (ev.movementY || 0) * 0.30);
-      if (!this.reducedMotion && Math.hypot(ev.movementX || 0, ev.movementY || 0) > 1.2) {
+      if (Math.hypot(ev.movementX || 0, ev.movementY || 0) > 1.2) {
+        // The existing clipped overlay pass paints wakes. Don't invalidate the
+        // document-sized day/night backdrop just because the pointer moved.
         this._spawnWake(this.bgWakeGlyphs, pageX, pageY, ev.movementX || 0, ev.movementY || 0, 2);
-        this._bgDirty = true;
-      }
-      if (this.reducedMotion) {
-        this.gaze.x = this.gaze.tx;
-        this.gaze.y = this.gaze.ty;
-        this.renderFrame(0);
       }
     }, { passive: true });
 
@@ -1866,23 +1900,31 @@ export class LiquidStarrySky {
   }
 
   _startLoop() {
-    if (this._looping) return;
+    if (this._looping || this.reducedMotion || document.hidden) return;
     this._looping = true;
     let last = performance.now();
     const tick = (now) => {
-      if (this.reducedMotion) {
-        this._looping = false;
+      this._rafId = null;
+      if (this.reducedMotion || document.hidden) {
+        this._stopLoop();
         return;
       }
       const dt = Math.min(0.045, Math.max(0.001, (now - last) / 1000));
       last = now;
       this.renderFrame(dt);
-      requestAnimationFrame(tick);
+      this._rafId = requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    this._rafId = requestAnimationFrame(tick);
   }
 
-  renderFrame(dt) {
+  _stopLoop() {
+    if (this._rafId !== null) cancelAnimationFrame(this._rafId);
+    this._rafId = null;
+    this._looping = false;
+  }
+
+  renderFrame(dt, pane = null) {
+    if (document.hidden) return;
     if (!this.reducedMotion && dt > 0) {
       this.time += dt;
       this.cycleTime = (this.cycleTime + dt) % DAY_NIGHT_CYCLE_SEC;
@@ -1954,7 +1996,7 @@ export class LiquidStarrySky {
       this._bgHadOverlay = hasBgOverlay;
     }
 
-    if (this.panCtx && (dt === 0 || this._panVisible)) {
+    if (this.panCtx && this._panVisible && pane !== "gar") {
       const w = this.panW;
       const h = this.panH;
       this.bodyScreenPositions = [];
@@ -1970,7 +2012,7 @@ export class LiquidStarrySky {
       this._drawWakePool(this.panCtx, this.wakeGlyphs, w, h, dt);
     }
 
-    if (this.garCtx && (dt === 0 || this._garVisible)) {
+    if (this.garCtx && this._garVisible && pane !== "pan") {
       const w = this.garW;
       const h = this.garH;
       this._drawCompositePlanes(this.garCtx, this.garPlanes, this.garPlanesDay, w, h, gxShift * 1.12, gyShift * 1.12, env, "gar");
