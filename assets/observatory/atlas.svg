@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480" role="img" aria-labelledby="title description">
 <title id="title">BroAmStuck • Public archive</title>
-<desc id="description">17 Dec 2026. 21 public repositories (19 non-forks + 2 forks), 44 stars, estimated GitHub repository size 3.43 GB. Cumulative count of today's public catalog by creation month: Sep: 3; Oct: 9; Nov: 15; Dec: 21.</desc>
+<desc id="description">17 Dec 2026. 21 public repositories (19 non-forks + 2 forks), 44 stars, estimated GitHub repository size 3.57 GB. Cumulative count of today's public catalog by creation month: Sep: 3; Oct: 9; Nov: 15; Dec: 21.</desc>
 <defs>
 <linearGradient id="night" x2=".75" y2="1"><stop stop-color="#08172b"/><stop offset="1" stop-color="#102941"/></linearGradient>
 <linearGradient id="tide" x2="0" y2="1"><stop stop-color="#78c7bd" stop-opacity=".24"/><stop offset="1" stop-color="#78c7bd" stop-opacity=".015"/></linearGradient>
@@ -20,7 +20,7 @@
 <text x="184.0" y="202.0" fill="#78c7bd" font-size="26" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" letter-spacing="0">Public repos</text>
 <text x="483.0" y="163.0" fill="#fff0c6" font-size="58" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" letter-spacing="0">44</text>
 <text x="483.0" y="202.0" fill="#78c7bd" font-size="26" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" letter-spacing="0">Stars received</text>
-<text x="793.0" y="163.0" fill="#ffdb89" font-size="52" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" letter-spacing="0">3.43 GB</text>
+<text x="793.0" y="163.0" fill="#ffdb89" font-size="52" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" letter-spacing="0">3.57 GB</text>
 <text x="793.0" y="202.0" fill="#78c7bd" font-size="26" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" letter-spacing="0">Est. size on GitHub</text>
 <path d="M32 232H968" stroke="#f7ba53" stroke-opacity=".29"/>
 <text x="48.0" y="281.0" fill="#fff0c6" font-size="30" font-family="Georgia, 'Times New Roman', serif" text-anchor="start" letter-spacing="0">Catalog growth</text>

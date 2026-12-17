@@ -1,18 +1,19 @@
 {
-  "updatedAt": "2026-12-16T11:33:15Z",
+  "sourceDate": "2026-12-17",
+  "updatedAt": "2026-12-17T05:27:25Z",
   "username": "broamstuck-cybr",
   "display": "BroAmStuck",
   "metrics": {
-    "bytes": 194674942,
-    "bytesCompact": "194.7M",
-    "commits": 1167,
+    "bytes": 195287737,
+    "bytesCompact": "195.3M",
+    "commits": 1211,
     "stars": 40,
-    "contributions": 1211,
+    "contributions": 1255,
     "repos": 19
   },
   "streaks": {
     "longest": 20,
-    "current": 2,
+    "current": 3,
     "peak": 92,
     "weeks52": [
       0,
@@ -66,7 +67,7 @@
       106,
       34,
       37,
-      75
+      119
     ]
   },
   "days": {
@@ -437,45 +438,46 @@
     "2026-12-13": 0,
     "2026-12-14": 0,
     "2026-12-15": 37,
-    "2026-12-16": 38
+    "2026-12-16": 42,
+    "2026-12-17": 40
   },
   "langs5d": [
     {
       "name": "HTML",
-      "bytes": 69742885,
+      "bytes": 69745878,
       "bytesCompact": "69.7M",
       "percent": 36,
-      "percentExact": 35.83,
+      "percentExact": 35.71,
       "repos": 8,
-      "d2Volume": 0.924,
-      "d3Breadth": 0.889,
-      "d4Gravity": 0.707,
+      "d2Volume": 0.891,
+      "d3Breadth": 0.8,
+      "d4Gravity": 0.667,
       "d5Velocity": 1.0,
       "color": "#fb923c",
       "highlight": "#ffedd5"
     },
     {
       "name": "TypeScript",
-      "bytes": 11638504,
-      "bytesCompact": "11.6M",
+      "bytes": 11881608,
+      "bytesCompact": "11.9M",
       "percent": 6,
-      "percentExact": 5.98,
+      "percentExact": 6.08,
       "repos": 5,
-      "d2Volume": 0.74,
-      "d3Breadth": 0.556,
-      "d4Gravity": 0.621,
-      "d5Velocity": 0.847,
+      "d2Volume": 0.719,
+      "d3Breadth": 0.5,
+      "d4Gravity": 0.592,
+      "d5Velocity": 0.848,
       "color": "#38bdf8",
       "highlight": "#e0f2fe"
     },
     {
       "name": "JavaScript",
-      "bytes": 7765911,
-      "bytesCompact": "7.8M",
+      "bytes": 7953747,
+      "bytesCompact": "8.0M",
       "percent": 4,
-      "percentExact": 3.99,
-      "repos": 9,
-      "d2Volume": 0.895,
+      "percentExact": 4.07,
+      "repos": 10,
+      "d2Volume": 0.896,
       "d3Breadth": 1.0,
       "d4Gravity": 1.0,
       "d5Velocity": 1.0,
@@ -484,28 +486,28 @@
     },
     {
       "name": "CSS",
-      "bytes": 2995573,
+      "bytes": 3010755,
       "bytesCompact": "3.0M",
       "percent": 1,
       "percentExact": 1.54,
-      "repos": 7,
-      "d2Volume": 0.78,
-      "d3Breadth": 0.778,
-      "d4Gravity": 0.69,
-      "d5Velocity": 0.971,
+      "repos": 8,
+      "d2Volume": 0.788,
+      "d3Breadth": 0.8,
+      "d4Gravity": 0.667,
+      "d5Velocity": 1.0,
       "color": "#2dd4bf",
       "highlight": "#ccfbf1"
     },
     {
       "name": "Python",
-      "bytes": 1253027,
-      "bytesCompact": "1.3M",
+      "bytes": 1416593,
+      "bytesCompact": "1.4M",
       "percent": 1,
-      "percentExact": 0.64,
+      "percentExact": 0.73,
       "repos": 9,
-      "d2Volume": 0.836,
-      "d3Breadth": 1.0,
-      "d4Gravity": 0.759,
+      "d2Volume": 0.802,
+      "d3Breadth": 0.9,
+      "d4Gravity": 0.713,
       "d5Velocity": 1.0,
       "color": "#4ade80",
       "highlight": "#dcfce7"
@@ -517,15 +519,63 @@
       "percent": 0,
       "percentExact": 0.01,
       "repos": 5,
-      "d2Volume": 0.529,
-      "d3Breadth": 0.556,
-      "d4Gravity": 0.535,
+      "d2Volume": 0.508,
+      "d3Breadth": 0.5,
+      "d4Gravity": 0.516,
       "d5Velocity": 0.827,
       "color": "#a5b4fc",
       "highlight": "#e0e7ff"
     }
   ],
   "events": [
+    {
+      "day": "2026-12-17",
+      "sha": "80bca5f",
+      "repo": "Project",
+      "message": "Public push",
+      "time": "03:31",
+      "url": "https://github.com/broamstuck-cybr/Project/commit/80bca5f1eaf84d4147875f43c6689dce760a261c"
+    },
+    {
+      "day": "2026-12-17",
+      "sha": "07eed81",
+      "repo": "Project",
+      "message": "Public push",
+      "time": "01:35",
+      "url": "https://github.com/broamstuck-cybr/Project/commit/07eed812cc292e5a25f363ff08c1835209231a2f"
+    },
+    {
+      "day": "2026-12-17",
+      "sha": "ac9692f",
+      "repo": "Project",
+      "message": "Public push",
+      "time": "02:07",
+      "url": "https://github.com/broamstuck-cybr/Project/commit/ac9692f127bca4f18d4444a0ace0cbb2dd0f4395"
+    },
+    {
+      "day": "2026-12-17",
+      "sha": "b0d357a",
+      "repo": "Project",
+      "message": "Public push",
+      "time": "03:06",
+      "url": "https://github.com/broamstuck-cybr/Project/commit/b0d357ad1bf831eea51817e7dd7f6fd702c24caa"
+    },
+    {
+      "day": "2026-12-17",
+      "sha": "1de9250",
+      "repo": "Project",
+      "message": "Public push",
+      "time": "01:58",
+      "url": "https://github.com/broamstuck-cybr/Project/commit/1de925067bbfc6b38237f9a0695d086fd1db2753"
+    },
+    {
+      "day": "2026-12-17",
+      "sha": "4fa609a",
+      "repo": "Project",
+      "message": "Public push",
+      "time": "01:53",
+      "url": "https://github.com/broamstuck-cybr/Project/commit/4fa609a9b8df37ce87e6e0205b12c612405e92a8"
+    },
     {
       "day": "2026-12-17",
       "sha": "e7f6492",
@@ -541,54 +591,6 @@
       "message": "Public push",
       "time": "02:45",
       "url": "https://github.com/broamstuck-cybr/remake/commit/29e3cd65da4465927915ee787dd0de2a1a88407b"
-    },
-    {
-      "day": "2026-12-12",
-      "sha": "07bbbb3",
-      "repo": "LeagueOfStickman-Godot",
-      "message": "Public push",
-      "time": "04:05",
-      "url": "https://github.com/broamstuck-cybr/LeagueOfStickman-Godot/commit/07bbbb366650c69c46c26ddcd582ffca2f2a2a9b"
-    },
-    {
-      "day": "2026-12-12",
-      "sha": "f714ece",
-      "repo": "LeagueOfStickman-Godot",
-      "message": "Public push",
-      "time": "04:02",
-      "url": "https://github.com/broamstuck-cybr/LeagueOfStickman-Godot/commit/f714ecef0d8fc4c1dc42e1b12e911eccfd3e33c8"
-    },
-    {
-      "day": "2026-12-12",
-      "sha": "fbb7ee9",
-      "repo": "dreamsky-stickman-trilogy-archive",
-      "message": "Public push",
-      "time": "05:15",
-      "url": "https://github.com/broamstuck-cybr/dreamsky-stickman-trilogy-archive/commit/fbb7ee934b348239e75a84a40c40cad5210eeebc"
-    },
-    {
-      "day": "2026-12-12",
-      "sha": "6e949fb",
-      "repo": "dreamsky-stickman-trilogy-archive",
-      "message": "Public push",
-      "time": "05:14",
-      "url": "https://github.com/broamstuck-cybr/dreamsky-stickman-trilogy-archive/commit/6e949fb9dc66617e4426e8b90fb70fc87a30c6af"
-    },
-    {
-      "day": "2026-12-12",
-      "sha": "cc804d4",
-      "repo": "dreamsky-stickman-trilogy-archive",
-      "message": "Public push",
-      "time": "05:16",
-      "url": "https://github.com/broamstuck-cybr/dreamsky-stickman-trilogy-archive/commit/cc804d4d28e28e03c99c8037ea320e7d175de829"
-    },
-    {
-      "day": "2026-12-12",
-      "sha": "50d04f3",
-      "repo": "dreamsky-stickman-trilogy-archive",
-      "message": "Public push",
-      "time": "10:52",
-      "url": "https://github.com/broamstuck-cybr/dreamsky-stickman-trilogy-archive/commit/50d04f3df95ac4461a40f2b3f8a4bc805ee1c624"
     }
   ],
   "forums": [
@@ -596,8 +598,8 @@
       "id": "v3",
       "repo": "f_forumv3",
       "title": "F-Forum v3",
-      "subtitle": "Workbench \u00b7 live studio, UI and 3D gallery",
-      "summary": "Workbench \u00b7 live studio, UI and 3D gallery.",
+      "subtitle": "7,750 UI/3D specimens, live studio & chat",
+      "summary": "7,750 UI/3D specimens, live studio & chat.",
       "repoUrl": "https://github.com/broamstuck-cybr/f_forumv3",
       "liveUrl": "https://fforum3.vercel.app",
       "domain": "fforum3.vercel.app",
@@ -609,8 +611,8 @@
       "id": "v2",
       "repo": "F-Forum_v2",
       "title": "F-Forum v2",
-      "subtitle": "Lineage bridge \u00b7 development archive",
-      "summary": "Lineage bridge \u00b7 development archive.",
+      "subtitle": "Twin-pylon catenary suspension viaduct",
+      "summary": "Twin-pylon catenary suspension viaduct.",
       "repoUrl": "https://github.com/broamstuck-cybr/F-Forum_v2",
       "liveUrl": "https://github.com/broamstuck-cybr/F-Forum_v2",
       "domain": "",
@@ -622,8 +624,8 @@
       "id": "v1",
       "repo": "f-forum",
       "title": "F-Forum v1",
-      "subtitle": "Campus reading room \u00b7 Q&A, math codex and clubs",
-      "summary": "Campus reading room \u00b7 Q&A, math codex and clubs.",
+      "subtitle": "Campus Q&A, math codex, clubs & live chat",
+      "summary": "Campus Q&A, math codex, clubs & live chat.",
       "repoUrl": "https://github.com/broamstuck-cybr/f-forum",
       "liveUrl": "https://f-forum.vercel.app",
       "domain": "f-forum.vercel.app",
@@ -632,10 +634,9 @@
       "accent": "#fbbf24"
     }
   ],
-  "sourceDate": "2026-12-16",
-  "logDate": "2026-12-17",
   "publicDisk": {
-    "kib": 3417953,
+    "kib": 3488585,
     "date": "2026-12-17"
-  }
+  },
+  "logDate": "2026-12-17"
 }
