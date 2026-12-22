@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="580" height="628" viewBox="0 0 580 628" role="img" aria-labelledby="title description">
 <title id="title">BroAmStuck • Public archive</title>
-<desc id="description">21 Dec 2026. 22 public repositories (20 non-forks + 2 forks), 44 stars, estimated GitHub repository size 4.06 GB. Cumulative count of today's public catalog by creation month: Sep: 3; Oct: 9; Nov: 15; Dec: 22.</desc>
+<desc id="description">22 Dec 2026. 22 public repositories (20 non-forks + 2 forks), 44 stars, estimated GitHub repository size 4.17 GB. Cumulative count of today's public catalog by creation month: Sep: 3; Oct: 9; Nov: 15; Dec: 22.</desc>
 <defs>
 <linearGradient id="night" x2=".75" y2="1"><stop stop-color="#08172b"/><stop offset="1" stop-color="#102941"/></linearGradient>
 <linearGradient id="tide" x2="0" y2="1"><stop stop-color="#78c7bd" stop-opacity=".24"/><stop offset="1" stop-color="#78c7bd" stop-opacity=".015"/></linearGradient>
@@ -13,14 +13,14 @@
 <g transform="translate(57 53)"><circle r="24" fill="none" stroke="#78c7bd" stroke-opacity=".7"/><circle r="28" fill="none" stroke="#f7ba53" stroke-opacity=".7"/><g transform="rotate(0) scale(1)"><path d="M0-34 L-5-5 0 0Z" fill="#ffdd90"/><path d="M0-34 L5-5 0 0Z" fill="#ad6b2b"/></g><g transform="rotate(45) scale(0.61)"><path d="M0-34 L-5-5 0 0Z" fill="#ffdd90"/><path d="M0-34 L5-5 0 0Z" fill="#ad6b2b"/></g><g transform="rotate(90) scale(1)"><path d="M0-34 L-5-5 0 0Z" fill="#ffdd90"/><path d="M0-34 L5-5 0 0Z" fill="#ad6b2b"/></g><g transform="rotate(135) scale(0.61)"><path d="M0-34 L-5-5 0 0Z" fill="#ffdd90"/><path d="M0-34 L5-5 0 0Z" fill="#ad6b2b"/></g><g transform="rotate(180) scale(1)"><path d="M0-34 L-5-5 0 0Z" fill="#ffdd90"/><path d="M0-34 L5-5 0 0Z" fill="#ad6b2b"/></g><g transform="rotate(225) scale(0.61)"><path d="M0-34 L-5-5 0 0Z" fill="#ffdd90"/><path d="M0-34 L5-5 0 0Z" fill="#ad6b2b"/></g><g transform="rotate(270) scale(1)"><path d="M0-34 L-5-5 0 0Z" fill="#ffdd90"/><path d="M0-34 L5-5 0 0Z" fill="#ad6b2b"/></g><g transform="rotate(315) scale(0.61)"><path d="M0-34 L-5-5 0 0Z" fill="#ffdd90"/><path d="M0-34 L5-5 0 0Z" fill="#ad6b2b"/></g><circle r="4.5" fill="#0c243c" stroke="#ffdb89" stroke-width="1.6"/></g>
 
 <text x="103.0" y="65.0" fill="#fff0c6" font-size="36" font-family="Georgia, 'Times New Roman', serif" text-anchor="start" letter-spacing="0">Public archive</text>
-<text x="546.0" y="62.0" fill="#b8cfdd" font-size="23" font-family="Arial, Helvetica, sans-serif" text-anchor="end" letter-spacing="0">21 Dec 2026</text>
+<text x="546.0" y="62.0" fill="#b8cfdd" font-size="23" font-family="Arial, Helvetica, sans-serif" text-anchor="end" letter-spacing="0">22 Dec 2026</text>
 <path d="M32 101H548" stroke="#f7ba53" stroke-opacity=".45"/>
 <text x="151.0" y="169.0" fill="#fff0c6" font-size="58" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" letter-spacing="0">22</text>
 <text x="151.0" y="210.0" fill="#78c7bd" font-size="26" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" letter-spacing="0">Public repos</text>
 <text x="425.0" y="169.0" fill="#fff0c6" font-size="58" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" letter-spacing="0">44</text>
 <text x="425.0" y="210.0" fill="#78c7bd" font-size="26" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" letter-spacing="0">Stars received</text>
 <path d="M290 130v74 M32 232H548" stroke="#f7ba53" opacity=".35"/>
-<text x="43.0" y="295.0" fill="#ffdb89" font-size="46" font-family="Georgia, 'Times New Roman', serif" text-anchor="start" letter-spacing="0">4.06 GB</text>
+<text x="43.0" y="295.0" fill="#ffdb89" font-size="46" font-family="Georgia, 'Times New Roman', serif" text-anchor="start" letter-spacing="0">4.17 GB</text>
 <text x="543.0" y="291.0" fill="#78c7bd" font-size="24" font-family="Arial, Helvetica, sans-serif" text-anchor="end" letter-spacing="0">Est. size on GitHub</text>
 <text x="290.0" y="345.0" fill="#b8cfdd" font-size="24" font-family="Arial, Helvetica, sans-serif" text-anchor="middle" letter-spacing="0">20 non-forks + 2 forks</text>
 <path d="M32 371H548" stroke="#f7ba53" stroke-opacity=".35"/>
